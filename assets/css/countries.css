@@ -1,0 +1,72 @@
+.countries-page{--country-accent:#65a4a2;background:#0d1411}
+.countries-intro{padding:66px 6vw 32px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(62,126,126,.18),transparent 68%),#101719}
+.countries-intro h1{margin:12px 0;color:#e4eeee;font:500 clamp(44px,6vw,76px)/1.05 "Yanone Kaffeesatz",sans-serif}
+.countries-intro>p:last-child{max-width:680px;margin:0 auto;color:#aebabc;font-size:15px}
+.countries-explorer{width:min(1320px,94vw);margin:0 auto;padding:26px 0 58px}
+.country-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.country-choice{min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid rgba(190,204,209,.17);background:rgba(255,255,255,.025);color:#dce5e5;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.country-choice img{width:43px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 8px #0008)}
+.country-choice span{font:500 23px/1 "Yanone Kaffeesatz",sans-serif}
+.country-choice:hover,.country-choice.is-active{border-color:var(--country-accent);background:rgba(62,126,126,.13);box-shadow:0 0 20px rgba(62,126,126,.12)}
+.country-choice:active{transform:scale(.975)}
+.country-prompt{text-align:center;margin:60px 0 70px;color:#aebabc;font:400 clamp(25px,3vw,36px) "Yanone Kaffeesatz",sans-serif;letter-spacing:.02em}
+.country-card{position:relative;isolation:isolate;min-height:670px;margin-top:34px;padding:0 34px 40px;overflow:hidden;border:1px solid rgba(200,220,220,.17);background:#101719;animation:country-card-in .65s ease both}
+.country-card[hidden],.country-topic-panel[hidden]{display:none}
+@keyframes country-card-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.country-backdrop{position:absolute;z-index:-2;inset:0;background-position:center 42%;background-size:cover;filter:blur(5px);transform:scale(1.035);transition:opacity .45s ease}
+.country-backdrop:after{content:"";position:absolute;inset:0;background:rgba(5,10,11,.2)}
+.country-card:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(5,10,11,.55),rgba(5,10,11,.46) 45%,rgba(5,10,11,.75))}
+.country-topline{position:relative;min-height:190px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-top:24px}
+.country-heading{max-width:900px}
+.country-heading h2{margin:0;font:600 clamp(58px,8vw,112px)/.88 "Yanone Kaffeesatz",sans-serif;color:#fff;text-shadow:0 3px 18px #000b}
+.country-motto{margin:12px 0 17px;color:#d6e5e2;font:400 clamp(21px,3vw,32px)/1.15 "Yanone Kaffeesatz",sans-serif;text-shadow:0 2px 12px #000}
+.country-facts{display:flex;flex-wrap:wrap;gap:10px 24px;color:#e0e9e7;font-size:14px;text-shadow:0 2px 8px #000}
+.country-music{width:44px;height:44px;flex:0 0 44px;border:1px solid #ffffff55;border-radius:50%;background:#08101288;color:#dce9e7;font-size:25px;opacity:.7;cursor:not-allowed}
+.country-orbit{position:relative;min-height:420px;display:grid;place-items:center}
+.country-central-crest{position:relative;z-index:1;width:clamp(130px,18vw,210px);height:clamp(160px,22vw,250px);object-fit:contain;filter:drop-shadow(0 8px 18px #000b);pointer-events:none}
+.country-topics{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;gap:14px}
+.country-topics button{max-width:260px;width:100%;min-height:56px;padding:10px 14px;border:1px solid rgba(226,239,237,.42);background:rgba(7,16,17,.66);backdrop-filter:blur(8px);color:#edf5f3;font:500 22px/1.05 "Yanone Kaffeesatz",sans-serif;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.country-topics button:nth-child(1){grid-column:1;grid-row:1}
+.country-topics button:nth-child(2){grid-column:2;grid-row:1}
+.country-topics button:nth-child(3){grid-column:3;grid-row:1}
+.country-topics button:nth-child(4){grid-column:1;grid-row:2}
+.country-topics button:nth-child(5){grid-column:3;grid-row:2}
+.country-topics button:nth-child(6){grid-column:1;grid-row:3}
+.country-topics button:nth-child(7){grid-column:2;grid-row:3}
+.country-topics button:nth-child(8){grid-column:3;grid-row:3}
+.country-topics button:nth-child(9){grid-column:2;grid-row:2;transform:translateY(84px)}
+.country-topics button:hover,.country-topics button.is-active{border-color:var(--country-accent);background:rgba(26,76,73,.82);box-shadow:0 0 18px rgba(62,126,126,.25)}
+.country-topics button:active{transform:scale(.97)}
+.country-topics button:nth-child(9):active{transform:translateY(84px) scale(.97)}
+.country-topic-panel{position:relative;margin:18px auto 0;padding:26px clamp(20px,4vw,48px);max-width:1080px;border:1px solid rgba(225,239,237,.3);background:rgba(5,12,13,.7);backdrop-filter:blur(12px);color:#e1e9e7;animation:country-panel-in .32s ease both}
+@keyframes country-panel-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.country-topic-panel h3{margin:0 0 16px;color:#a9d0cb;font:500 34px "Yanone Kaffeesatz",sans-serif}
+.country-topic-panel #country-topic-text{font-size:15px;line-height:1.85;white-space:pre-line}
+.country-topic-panel p{margin:0 0 12px}
+.countries-return{text-align:center;padding:0 0 65px}
+@media(max-width:760px){
+ .countries-intro{padding:48px 7vw 25px}
+ .countries-explorer{width:92vw;padding-top:18px}
+ .country-picker{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .country-choice{min-height:90px;padding:8px 3px;gap:6px}
+ .country-choice img{width:32px;height:42px}
+ .country-choice span{font-size:17px}
+ .country-prompt{margin:45px 10px 55px;font-size:27px}
+ .country-card{padding:0 14px 28px;min-height:0}
+ .country-topline{min-height:175px;padding-top:20px}
+ .country-heading h2{font-size:clamp(50px,13vw,76px)}
+ .country-motto{font-size:23px}
+ .country-facts{font-size:12px;gap:7px 14px}
+ .country-music{width:38px;height:38px;flex-basis:38px}
+ .country-orbit{min-height:480px;display:block;padding-top:165px}
+ .country-central-crest{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:118px;height:145px}
+ .country-topics{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:9px}
+ .country-topics button{min-height:54px;padding:8px 7px;font-size:19px}
+ .country-topics button:nth-child(n){grid-column:auto;grid-row:auto;transform:none}
+ .country-topics button:nth-child(9){grid-column:1/-1}
+ .country-topic-panel{padding:22px 18px}
+ .country-topic-panel h3{font-size:30px}
+ .country-topic-panel #country-topic-text{font-size:14px}
+}
+@media(max-width:390px){.country-choice span{font-size:15px}.country-topics button{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.countries-page *, .countries-page *:before,.countries-page *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
