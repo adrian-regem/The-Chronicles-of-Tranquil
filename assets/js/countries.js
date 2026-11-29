@@ -55,7 +55,7 @@
     if(!countries[id])return;
     selected=id;
     const data=countries[id];
-    root.style.setProperty("--country-accent",id==="ansprand"?"#d4b94f":id==="kartrad"?"#65a4a2":id==="marmagon-union"?"#c45b43":id==="rup id"?"#6c8fc4":"#76a66f");
+    root.style.setProperty("--country-accent",id==="ansprand"?"#d4b94f":id==="kartrad"?"#65a4a2":id==="marmagon-union"?"#c45b43":id==="rupid"?"#6c8fc4":"#76a66f");
     choices.forEach(button=>{const active=button.dataset.country===id;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
     prompt.hidden=true;card.hidden=false;
     backdrop.style.backgroundImage='url("'+data.background+'")';
