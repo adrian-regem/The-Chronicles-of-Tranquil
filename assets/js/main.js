@@ -455,6 +455,33 @@ if(guideRoot){
   else if(empty)empty.hidden=true;
   if(guideResultsCount)guideResultsCount.textContent=visible+"/"+guideGroups.length;
  }
+ function updateGuideCard(card,group){
+  const template=document.createElement("template");
+  template.innerHTML=renderCard(group).trim();
+  const nextCard=template.content.firstElementChild;
+  if(!nextCard)return;
+  const currentPortrait=card.querySelector(".guide-card-portrait");
+  const nextPortrait=nextCard.querySelector(".guide-card-portrait");
+  const currentImage=currentPortrait?.querySelector("img");
+  const nextImage=nextPortrait?.querySelector("img");
+  const samePortrait=(currentImage?.getAttribute("src")||"")===(nextImage?.getAttribute("src")||"");
+  if(currentPortrait&&nextPortrait&&samePortrait)nextPortrait.replaceWith(currentPortrait);
+  card.dataset.search=nextCard.dataset.search||"";
+  card.dataset.tags=nextCard.dataset.tags||"";
+  card.dataset.hasPortrait=nextCard.dataset.hasPortrait||"false";
+  const currentMain=card.querySelector(".guide-card-main");
+  const nextMain=nextCard.querySelector(".guide-card-main");
+  if(currentMain&&nextMain)currentMain.replaceWith(nextMain);
+  const currentVersions=card.querySelector(".guide-card-versions");
+  const nextVersions=nextCard.querySelector(".guide-card-versions");
+  if(currentVersions&&nextVersions)currentVersions.replaceWith(nextVersions);
+  const currentNote=card.querySelector(".guide-lock-note");
+  const nextNote=nextCard.querySelector(".guide-lock-note");
+  if(currentNote&&nextNote)currentNote.replaceWith(nextNote);
+  applyGuideFilters();
+  const activeTab=[...card.querySelectorAll("[data-guide-version]")].find(item=>item.dataset.guideVersion===String(selectedVersions.get(String(group.objectId))));
+  activeTab?.focus({preventScroll:true});
+ }
  function renderCards(){
   updateProgressDisplay();
   const sorted=guideGroups.slice().sort((a,b)=>{
@@ -513,7 +540,7 @@ if(guideRoot){
    note.textContent="Эта версия откроется после чтения: \""+versionLabel(stage)+"\".";
    note.hidden=false;return;
   }
-  const objectId=card.dataset.objectId;selectedVersions.set(objectId,tab.dataset.guideVersion);renderCards();
+  const objectId=card.dataset.objectId;selectedVersions.set(objectId,tab.dataset.guideVersion);  const group=guideGroups.find(item=>String(item.objectId)===String(objectId));  if(group)updateGuideCard(card,group);
  });
  async function loadGuide(){
   try{
