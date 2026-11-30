@@ -384,8 +384,15 @@ if(guideRoot){
   const fillPercent=((guideProgress-1)/7*100);
   guideSlider.style.setProperty("--guide-progress",fillPercent+"%");
   if(guideFill)guideFill.style.setProperty("--guide-progress",fillPercent+"%");
+  const bookOrder=new Map(["Порабощение","Артефакт","Золотые крылья"].map((book,index)=>[book,index]));
+  const currentBookOrder=bookOrder.get(stage.book);
   guidePoints.querySelectorAll(".guide-progress-point").forEach(point=>{
-   const n=Number(point.dataset.stage);point.classList.toggle("is-past",n<guideProgress);point.classList.toggle("is-current",n===guideProgress);
+   const n=Number(point.dataset.stage);
+   const pointStage=guideStages[n-1];
+   const pointBookOrder=bookOrder.get(pointStage?.book);
+   point.classList.toggle("is-past",n<guideProgress);
+   point.classList.toggle("is-current",n===guideProgress);
+   point.classList.toggle("is-book-unselected",currentBookOrder!==undefined&&pointBookOrder!==undefined&&pointBookOrder>currentBookOrder);
   });
  }
  function makeSnapshots(records){
