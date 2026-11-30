@@ -306,3 +306,52 @@
   from{filter:blur(0);transform:scale(1)}
   to{filter:blur(3.2px);transform:scale(1.012)}
 }
+
+
+/* Persistent interface visibility toggle for country cards. */
+.country-visibility-toggle{
+  position:absolute;
+  z-index:8;
+  top:12px;
+  left:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid rgba(226,239,237,.42);
+  background:rgba(5,12,13,.63);
+  color:#e5efed;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  transition:background .2s,border-color .2s,opacity .2s;
+}
+.country-visibility-toggle:hover{
+  border-color:var(--country-accent);
+  background:rgba(5,12,13,.82);
+}
+.country-visibility-toggle svg{display:block;width:21px;height:21px;stroke:currentColor;stroke-width:1.8}
+.country-visibility-toggle:focus-visible{outline:2px solid var(--country-accent);outline-offset:3px}
+.country-card.is-interface-hidden .country-heading,
+.country-card.is-interface-hidden .country-orbit,
+.country-card.is-interface-hidden .country-topic-panel,
+.country-card.is-interface-hidden .country-connector{
+  display:none!important;
+}
+.country-card.is-interface-hidden .country-backdrop{
+  filter:none!important;
+  transform:none!important;
+}
+.country-card.is-interface-hidden .country-backdrop:after,
+.country-card.is-interface-hidden:before{
+  opacity:0!important;
+  background:none!important;
+}
+.country-card.is-interface-hidden .country-visibility-toggle{
+  background:rgba(5,12,13,.76);
+}
+@media(max-width:760px){
+  .country-visibility-toggle{top:7px;left:7px;width:30px;height:30px}
+  .country-visibility-toggle svg{width:17px;height:17px}
+}
