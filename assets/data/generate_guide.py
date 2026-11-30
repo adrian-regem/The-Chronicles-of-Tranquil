@@ -19,7 +19,6 @@ def main() -> None:
 
     entries = []
     seen_ids = set()
-    object_names = {}
     for row_number, values in enumerate(sheet.iter_rows(min_row=2, max_col=len(HEADERS), values_only=True), start=2):
         if not any(value is not None for value in values):
             continue
@@ -45,9 +44,6 @@ def main() -> None:
             raise ValueError(f"Строка {row_number}: неизвестные теги {sorted(unknown)!r}")
         if len(tags) != len(set(tags)):
             raise ValueError(f"Строка {row_number}: повторяющиеся теги")
-        old_name = object_names.setdefault(object_id, name.strip())
-        if old_name != name.strip():
-            raise ValueError(f"Строка {row_number}: у объекта {object_id} отличается имя")
         seen_ids.add(record_id)
         entry = {"objectId": object_id, "recordId": record_id, "name": name.strip(), "version": version}
         if portrait:
@@ -61,7 +57,8 @@ def main() -> None:
         raise ValueError("Таблица не содержит записей")
     entries.sort(key=lambda item: item["recordId"])
     TARGET.write_text(json.dumps({"schemaVersion": 1, "entries": entries}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Создан {TARGET}: {len(entries)} записей, {len(object_names)} объектов")
+    object_count = len({entry["objectId"] for entry in entries})
+    print(f"Создан {TARGET}: {len(entries)} записей, {object_count} объектов")
 
 
 if __name__ == "__main__":
