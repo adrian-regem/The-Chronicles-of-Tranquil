@@ -132,3 +132,45 @@
 /* Preserve the orbital centering transform while topic buttons animate in. */
 .country-card.is-entering .country-topics button{animation-name:country-topic-in}
 @keyframes country-topic-in{from{opacity:0;transform:translate(-50%,-42%)}to{opacity:1;transform:translate(-50%,-50%)}}
+
+
+/* Refined country entrance: backdrop transition precedes the topic orbit. */
+.country-card.is-entering .country-backdrop{
+  animation:country-backdrop-in .44s ease-out both;
+  animation-delay:.76s;
+}
+.country-card.is-entering .country-backdrop:after{
+  animation:country-backdrop-shade-in .44s ease-out both;
+  animation-delay:.76s;
+}
+.country-card.is-entering:before{
+  animation:country-card-shade-in .44s ease-out both;
+  animation-delay:.76s;
+}
+@keyframes country-backdrop-in{
+  from{filter:blur(0);transform:scale(1)}
+  to{filter:blur(4px);transform:scale(1.012)}
+}
+@keyframes country-backdrop-shade-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes country-card-shade-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+.country-card.is-entering .country-topics button{
+  animation-delay:1.22s;
+}
+.country-topic-panel{width:min(37.89%,513px)}
+.country-orbit{top:13.5%}
+@media(max-width:760px){
+  .country-topic-panel{width:42.3%}
+  .country-orbit{top:15%}
+  .country-card.is-entering .country-topics button{animation-delay:1.22s}
+}
+@media(prefers-reduced-motion:reduce){
+  .country-card.is-entering .country-backdrop,
+  .country-card.is-entering .country-backdrop:after,
+  .country-card.is-entering:before{animation:none!important}
+}
