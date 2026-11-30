@@ -1,10 +1,10 @@
 (() => {
   const countries = {
-    kartrad:{name:"Картрад",column:1,accent:"#65a4a2",crest:"/assets/images/countries/Герб Картрада вектор.png",background:"/assets/images/countries/backgrounds/kartrad%20capital.png"},
-    ansprand:{name:"Анспранд",column:2,accent:"#d4b94f",crest:"/assets/images/countries/Герб Анспранда.png",background:"/assets/images/countries/backgrounds/ansprand%20capital.png"},
-    rupid:{name:"Рупид",column:3,accent:"#6c8fc4",crest:"/assets/images/countries/Герб Рупида.png",background:"/assets/images/countries/backgrounds/rupid%20capital.png"},
-    "marmagon-union":{name:"Мармагония",column:4,accent:"#c45b43",crest:"/assets/images/countries/Герб Мармагонии вектор.png",background:"/assets/images/countries/backgrounds/marmagon-union%20capital.png"},
-    "rodda-kirah":{name:"Родда-Кира",column:5,accent:"#76a66f",crest:"/assets/images/countries/Герб Родда-Киры вектор.png",background:"/assets/images/countries/backgrounds/rodda-kirah%20capital.png"}
+    kartrad:{name:"Картрад",column:1,accent:"#65a4a2",crest:"/assets/images/countries/Герб Картрада вектор.png",background:"/assets/images/countries/backgrounds/kartrad%20capital.png",audio:"/assets/audio/countries/Kartrad%20OST.mp3"},
+    ansprand:{name:"Анспранд",column:2,accent:"#d4b94f",crest:"/assets/images/countries/Герб Анспранда.png",background:"/assets/images/countries/backgrounds/ansprand%20capital.png",audio:"/assets/audio/countries/Ansprand%20OST.mp3"},
+    rupid:{name:"Рупид",column:3,accent:"#6c8fc4",crest:"/assets/images/countries/Герб Рупида.png",background:"/assets/images/countries/backgrounds/rupid%20capital.png",audio:"/assets/audio/countries/Rupid%20OST.mp3"},
+    "marmagon-union":{name:"Мармагония",column:4,accent:"#c45b43",crest:"/assets/images/countries/Герб Мармагонии вектор.png",background:"/assets/images/countries/backgrounds/marmagon-union%20capital.png",audio:"/assets/audio/countries/Marmagon%20Union%20OST.mp3"},
+    "rodda-kirah":{name:"Родда-Кира",column:5,accent:"#76a66f",crest:"/assets/images/countries/Герб Родда-Киры вектор.png",background:"/assets/images/countries/backgrounds/rodda-kirah%20capital.png",audio:"/assets/audio/countries/Rodda-Kirah%20OST.mp3"}
   };
   const topicAliases={"Краткая сводка":["Краткая сводка","Краткая справка","Справка"],"Военные силы":["Военные силы","Военное устройство"]};
   const root=document.querySelector(".countries-page");
@@ -15,6 +15,35 @@
   const population=root.querySelector("#country-population"),crest=root.querySelector("#country-central-crest");
   const panel=root.querySelector("#country-topic-panel"),panelTitle=root.querySelector("#country-topic-title");
   const panelText=root.querySelector("#country-topic-text");
+  const volumeControl=root.querySelector("#country-volume");
+  const volumeValue=root.querySelector(".country-volume-value");
+  const countryAudio=new Audio();
+  countryAudio.loop=true;
+  countryAudio.preload="none";
+  const volumeStorageKey="tranquil-countries-volume";
+  let savedVolume=Number(localStorage.getItem(volumeStorageKey));
+  if(!Number.isFinite(savedVolume)||savedVolume<0||savedVolume>100)savedVolume=20;
+  function setVolume(value){
+    const volume=Math.max(0,Math.min(100,Number(value)||0));
+    savedVolume=volume;
+    countryAudio.volume=volume/100;
+    countryAudio.muted=volume===0;
+    if(volumeControl){volumeControl.value=String(volume);volumeControl.setAttribute("aria-valuetext",volume+"%")}
+    if(volumeValue)volumeValue.textContent=volume+"%";
+    try{localStorage.setItem(volumeStorageKey,String(volume))}catch(error){console.warn("Не удалось сохранить громкость:",error)}
+  }
+  setVolume(savedVolume);
+  volumeControl?.addEventListener("input",()=>setVolume(volumeControl.value));
+  function playCountryTrack(id){
+    const track=countries[id]?.audio;
+    if(!track)return;
+    const nextUrl=new URL(track,window.location.origin).href;
+    if(countryAudio.src!==nextUrl){countryAudio.pause();countryAudio.src=track;countryAudio.currentTime=0}
+    countryAudio.volume=savedVolume=Number(volumeControl?.value??savedVolume)/100;
+    countryAudio.muted=savedVolume===0;
+    if(savedVolume>0)countryAudio.play().catch(error=>console.warn("Не удалось запустить саундтрек державы:",error));
+    else countryAudio.pause();
+  }
   const choices=[...root.querySelectorAll(".country-choice")],topicButtons=[...root.querySelectorAll("[data-topic]")];
   let selected=null,lastTopic=null,sheet=null,switchToken=0;
   const normalize=value=>String(value??"").trim().toLocaleLowerCase("ru-RU").replace(/ё/g,"е");
@@ -96,6 +125,7 @@
       if(token!==switchToken)return;
     }
     selected=id;
+    playCountryTrack(id);
     root.style.setProperty("--country-accent",countries[id].accent);
     choices.forEach(button=>{const active=button.dataset.country===id;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
     prompt.hidden=true;card.hidden=false;
