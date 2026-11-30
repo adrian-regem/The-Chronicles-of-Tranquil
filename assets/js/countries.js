@@ -42,22 +42,17 @@
     const acx=a.left+a.width/2-cardRect.left,acy=a.top+a.height/2-cardRect.top;
     const pcx=p.left+p.width/2-cardRect.left,pcy=p.top+p.height/2-cardRect.top;
     const dx=pcx-acx,dy=pcy-acy;
-    let x1,y1,x2,y2,elbowX,elbowY;
-    if(Math.abs(dx)>=Math.abs(dy)){
-      const toRight=dx>0;
-      x1=(toRight?a.right:a.left)-cardRect.left;
-      y1=acy;
-      x2=(toRight?p.left:p.right)-cardRect.left;
-      y2=pcy;
-      elbowX=x2;elbowY=y1;
-    }else{
-      const toBottom=dy>0;
-      x1=acx;
-      y1=(toBottom?a.bottom:a.top)-cardRect.top;
-      x2=pcx;
-      y2=(toBottom?p.top:p.bottom)-cardRect.top;
-      elbowX=x1;elbowY=y2;
-    }
+    const length=Math.hypot(dx,dy)||1;
+    const ux=dx/length,uy=dy/length;
+    const edgeDistance=(width,height)=>{
+      const tx=Math.abs(ux)>1e-6?(width/2)/Math.abs(ux):Infinity;
+      const ty=Math.abs(uy)>1e-6?(height/2)/Math.abs(uy):Infinity;
+      return Math.min(tx,ty);
+    };
+    const start=edgeDistance(a.width,a.height);
+    const end=edgeDistance(p.width,p.height);
+    const x1=acx+ux*start,y1=acy+uy*start;
+    const x2=pcx-ux*end,y2=pcy-uy*end;
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
     svg.setAttribute("class","country-connector");svg.setAttribute("viewBox","0 0 "+card.clientWidth+" "+card.clientHeight);
     svg.setAttribute("preserveAspectRatio","none");
