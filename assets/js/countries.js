@@ -39,18 +39,32 @@
     const active=topicButtons.find(button=>button.classList.contains("is-active"));
     if(!active||panel.hidden||!panel.classList.contains("is-visible"))return;
     const cardRect=card.getBoundingClientRect(),a=active.getBoundingClientRect(),p=panel.getBoundingClientRect();
-    const sx=a.left+a.width/2-cardRect.left,sy=a.top+a.height/2-cardRect.top;
-    const cx=p.left+p.width/2-cardRect.left,cy=p.top+p.height/2-cardRect.top;
-    const dx=cx-sx,dy=cy-sy;
-    const tx=(p.width/2)/Math.max(Math.abs(dx),1),ty=(p.height/2)/Math.max(Math.abs(dy),1);
-    const t=Math.min(tx,ty);
-    const ex=cx-dx*t,ey=cy-dy*t;
+    const ax=a.left+a.width/2-cardRect.left,ay=a.top+a.height/2-cardRect.top;
+    const px=p.left+p.width/2-cardRect.left,py=p.top+p.height/2-cardRect.top;
+    const dx=px-ax,dy=py-ay;
+    let x1,y1,x2,y2,mx,my;
+    if(Math.abs(dx)>=Math.abs(dy)){
+      const right=dx>0;
+      x1=right?a.right-cardRect.left:a.left-cardRect.left;
+      y1=ay;
+      x2=right?p.left-cardRect.left:p.right-cardRect.left;
+      y2=py;
+      mx=x2;my=y1;
+    }else{
+      const down=dy>0;
+      x1=ax;
+      y1=down?a.bottom-cardRect.top:a.top-cardRect.top;
+      x2=px;
+      y2=down?p.top-cardRect.top:p.bottom-cardRect.top;
+      mx=x1;my=y2;
+    }
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
     svg.setAttribute("class","country-connector");svg.setAttribute("viewBox","0 0 "+card.clientWidth+" "+card.clientHeight);
     svg.setAttribute("preserveAspectRatio","none");
-    const line=document.createElementNS("http://www.w3.org/2000/svg","line");
-    for(const [key,value] of Object.entries({x1:sx,y1:sy,x2:ex,y2:ey}))line.setAttribute(key,value);
-    line.setAttribute("stroke",countries[selected].accent);line.setAttribute("stroke-width","2.2");line.setAttribute("stroke-linecap","round");
+    const line=document.createElementNS("http://www.w3.org/2000/svg","polyline");
+    line.setAttribute("points",x1+","+y1+" "+mx+","+my+" "+x2+","+y2);
+    line.setAttribute("fill","none");line.setAttribute("stroke",countries[selected].accent);
+    line.setAttribute("stroke-width","2.2");line.setAttribute("stroke-linecap","round");line.setAttribute("stroke-linejoin","round");
     svg.appendChild(line);card.insertBefore(svg,panel);
   }
   function showTopic(topic){
