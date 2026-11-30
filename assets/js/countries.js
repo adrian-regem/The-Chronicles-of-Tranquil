@@ -68,25 +68,9 @@
     svg.appendChild(line);card.insertBefore(svg,panel);
   }
   function revealBackdrop(id){
-    const previous=card.querySelector(".country-mosaic");
-    if(previous)previous.remove();
-    const mosaic=document.createElement("div");
-    mosaic.className="country-mosaic";
-    const rows=8,columns=8;
-    for(let row=0;row<rows;row++){
-      for(let column=0;column<columns;column++){
-        const tile=document.createElement("span");
-        tile.className="country-mosaic-tile";
-        tile.style.backgroundImage='url("'+countries[id].background+'")';
-        tile.style.backgroundSize=(columns*100)+"% "+(rows*100)+"%";
-        tile.style.backgroundPosition=(column/(columns-1)*100)+"% "+(row/(rows-1)*100)+"%";
-        tile.style.animationDelay=(row*65+column*9)+"ms";
-        mosaic.appendChild(tile);
-      }
-    }
     backdrop.style.backgroundImage='url("'+countries[id].background+'")';
-    card.appendChild(mosaic);
-    setTimeout(()=>mosaic.remove(),1550);
+    const mosaic=card.querySelector(".country-mosaic");
+    if(mosaic)mosaic.remove();
   }
   function showTopic(topic){
     if(!selected)return;
