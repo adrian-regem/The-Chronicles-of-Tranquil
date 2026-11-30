@@ -15,6 +15,7 @@
   const population=root.querySelector("#country-population"),crest=root.querySelector("#country-central-crest");
   const panel=root.querySelector("#country-topic-panel"),panelTitle=root.querySelector("#country-topic-title");
   const panelText=root.querySelector("#country-topic-text");
+  let selected=null;
   const volumeControl=root.querySelector("#country-volume");
   const volumeValue=root.querySelector(".country-volume-value");
   const countryAudio=new Audio();
@@ -31,6 +32,10 @@
     if(volumeControl){volumeControl.value=String(volume);volumeControl.setAttribute("aria-valuetext",volume+"%")}
     if(volumeValue)volumeValue.textContent=volume+"%";
     try{localStorage.setItem(volumeStorageKey,String(volume))}catch(error){console.warn("Не удалось сохранить громкость:",error)}
+    if(selected&&countryAudio.src){
+      if(volume===0)countryAudio.pause();
+      else if(countryAudio.paused)countryAudio.play().catch(error=>console.warn("Не удалось запустить саундтрек державы:",error));
+    }
   }
   setVolume(savedVolume);
   volumeControl?.addEventListener("input",()=>setVolume(volumeControl.value));
@@ -45,7 +50,7 @@
     else countryAudio.pause();
   }
   const choices=[...root.querySelectorAll(".country-choice")],topicButtons=[...root.querySelectorAll("[data-topic]")];
-  let selected=null,lastTopic=null,sheet=null,switchToken=0;
+  let lastTopic=null,sheet=null,switchToken=0;
   const normalize=value=>String(value??"").trim().toLocaleLowerCase("ru-RU").replace(/ё/g,"е");
   function getCell(row,column){
     const address=XLSX.utils.encode_cell({r:row-1,c:column});
