@@ -44,7 +44,11 @@
           <p class="country-motto" id="country-motto"></p>
           <div class="country-facts"><span id="country-capital"></span><span id="country-population"></span></div>
         </div>
-        <button class="country-music" type="button" aria-label="Музыка державы" title="Музыка пока недоступна" disabled><span aria-hidden="true">♫</span></button>
+        <div class="country-audio-control">
+          <label class="country-audio-label" for="country-volume"><i data-lucide="volume-2" aria-hidden="true"></i><span class="sr-only">Громкость музыки державы</span></label>
+          <input id="country-volume" class="country-volume" type="range" min="0" max="100" step="1" value="20" aria-label="Громкость музыки державы" aria-valuetext="20%">
+          <output class="country-volume-value" for="country-volume">20%</output>
+        </div>
       </div>
       <div class="country-orbit">
         <img class="country-central-crest" id="country-central-crest" src="" alt="">
