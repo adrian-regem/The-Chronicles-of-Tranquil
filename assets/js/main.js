@@ -517,7 +517,7 @@ if(guideRoot){
  });
  async function loadGuide(){
   try{
-   const response=await fetch("/assets/data/guide/entries.json?v=20261124-guide-data");
+   const response=await fetch("/assets/data/guide/entries.json?v="+Date.now(),{cache:"no-store"});
    if(!response.ok)throw new Error("Не удалось загрузить файл справочника.");
    const payload=await response.json();
    if(!payload||!Array.isArray(payload.entries))throw new Error("Структура файла справочника некорректна.");
