@@ -465,7 +465,7 @@ if(guideRoot){
   const currentImage=currentPortrait?.querySelector("img");
   const nextImage=nextPortrait?.querySelector("img");
   const samePortrait=(currentImage?.getAttribute("src")||"")===(nextImage?.getAttribute("src")||"");
-  if(currentPortrait&&nextPortrait&&samePortrait)nextPortrait.replaceWith(currentPortrait);
+  if(currentPortrait&&nextPortrait&&samePortrait){   nextPortrait.replaceWith(currentPortrait);   const nextName=nextCard.querySelector("[data-guide-name]")?.dataset.guideName||"Без названия";   const portraitButton=currentPortrait.querySelector(".guide-portrait-open");   const portraitImage=currentPortrait.querySelector("img");   if(portraitButton)portraitButton.setAttribute("aria-label","Открыть портрет: "+nextName);   if(portraitImage)portraitImage.alt="Портрет: "+nextName;   const fallbackLetter=currentPortrait.querySelector("span[aria-hidden]");   if(fallbackLetter)fallbackLetter.textContent=nextName.trim().slice(0,1).toLocaleUpperCase("ru");  }
   card.dataset.search=nextCard.dataset.search||"";
   card.dataset.tags=nextCard.dataset.tags||"";
   card.dataset.hasPortrait=nextCard.dataset.hasPortrait||"false";
