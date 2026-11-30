@@ -269,10 +269,10 @@
 
 /* Match the translucency of the information panel across topic and audio controls. */
 .country-topics button{
-  background:color-mix(in srgb,var(--country-accent) 27%,rgba(5,12,13,.63));
+  background:color-mix(in srgb,var(--country-accent) 27%,rgba(5,12,13,.50));
 }
 .country-topics button:hover,.country-topics button.is-active{
-  background:color-mix(in srgb,var(--country-accent) 58%,rgba(5,12,13,.63));
+  background:color-mix(in srgb,var(--country-accent) 58%,rgba(5,12,13,.37));
 }
 .country-audio-control{
   background:rgba(5,12,13,.63);
