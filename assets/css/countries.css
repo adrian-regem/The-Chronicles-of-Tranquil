@@ -174,3 +174,31 @@
   .country-card.is-entering .country-backdrop:after,
   .country-card.is-entering:before{animation:none!important}
 }
+
+
+/* Final layout corrections: static backdrop, raised orbit, compact topic panel. */
+.country-backdrop{
+  filter:blur(4px);
+  transform:scale(1.012);
+  animation:none!important;
+}
+.country-backdrop:after{opacity:1;animation:none!important}
+.country-card:before{opacity:1;animation:none!important}
+.country-orbit{top:8%;z-index:1}
+.country-topics button:nth-child(1){--y:7%}
+.country-topic-panel{
+  box-sizing:border-box;
+  width:min(37.89%,513px);
+  padding:10px 14px;
+}
+.country-topic-panel h3{margin:0 0 6px}
+.country-topic-panel #country-topic-text{line-height:1.42}
+.country-topic-panel p{margin:0 0 5px}
+@media(max-width:760px){
+  .country-orbit{top:9%}
+  .country-topics button:nth-child(1){--y:9%}
+  .country-topic-panel{width:42.3%;padding:8px 9px}
+  .country-topic-panel h3{margin-bottom:5px}
+  .country-topic-panel #country-topic-text{line-height:1.28}
+  .country-topic-panel p{margin-bottom:4px}
+}
