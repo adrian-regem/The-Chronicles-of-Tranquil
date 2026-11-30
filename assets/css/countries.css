@@ -265,3 +265,29 @@
 .country-volume{width:100%;min-width:0;accent-color:var(--country-accent);cursor:pointer}
 .country-volume-value{min-width:34px;text-align:right;color:#e5efed;font:500 16px/1 "Yanone Kaffeesatz",sans-serif;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.country-audio-control{right:0;top:0;gap:5px;width:34%;min-width:0;padding:4px 5px}.country-audio-label{flex-basis:16px;height:16px}.country-audio-label svg{width:15px;height:15px}.country-volume-value{min-width:27px;font-size:13px}}
+
+
+/* Match the translucency of the information panel across topic and audio controls. */
+.country-topics button{
+  background:color-mix(in srgb,var(--country-accent) 27%,rgba(5,12,13,.63));
+}
+.country-topics button:hover,.country-topics button.is-active{
+  background:color-mix(in srgb,var(--country-accent) 58%,rgba(5,12,13,.63));
+}
+.country-audio-control{
+  background:rgba(5,12,13,.63);
+}
+.country-audio-label{
+  appearance:none;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+}
+.country-audio-label:hover{opacity:1}
+.country-audio-label:focus-visible{
+  outline:1px solid var(--country-accent);
+  outline-offset:3px;
+}
+.country-audio-label svg{display:block}
