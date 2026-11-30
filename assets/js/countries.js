@@ -17,12 +17,13 @@
   const panelText=root.querySelector("#country-topic-text");
   let selected=null;
   const volumeControl=root.querySelector("#country-volume");
-  const volumeValue=root.querySelector(".country-volume-value");
+  const volumeToggle=root.querySelector("#country-volume-toggle");
   const countryAudio=new Audio();
   countryAudio.loop=true;
   countryAudio.preload="none";
   const volumeStorageKey="tranquil-countries-volume";
-  let savedVolume=Number(localStorage.getItem(volumeStorageKey));
+  const storedVolume=localStorage.getItem(volumeStorageKey);
+  let savedVolume=storedVolume===null?20:Number(storedVolume);
   if(!Number.isFinite(savedVolume)||savedVolume<0||savedVolume>100)savedVolume=20;
   function setVolume(value){
     const volume=Math.max(0,Math.min(100,Number(value)||0));
@@ -30,7 +31,13 @@
     countryAudio.volume=volume/100;
     countryAudio.muted=volume===0;
     if(volumeControl){volumeControl.value=String(volume);volumeControl.setAttribute("aria-valuetext",volume+"%")}
-    if(volumeValue)volumeValue.textContent=volume+"%";
+    if(volumeToggle){
+      const muted=volume===0;
+      volumeToggle.setAttribute("aria-label",muted?"Включить музыку на громкости 20%":"Выключить музыку");
+      volumeToggle.title=muted?"Включить музыку на громкости 20%":"Выключить музыку";
+      volumeToggle.innerHTML='<i data-lucide="'+(muted?"volume-x":"volume-2")+'" aria-hidden="true"></i>';
+      if(window.lucide)window.lucide.createIcons();
+    }
     try{localStorage.setItem(volumeStorageKey,String(volume))}catch(error){console.warn("Не удалось сохранить громкость:",error)}
     if(selected&&countryAudio.src){
       if(volume===0)countryAudio.pause();
@@ -39,6 +46,7 @@
   }
   setVolume(savedVolume);
   volumeControl?.addEventListener("input",()=>setVolume(volumeControl.value));
+  volumeToggle?.addEventListener("click",()=>setVolume(savedVolume===0?20:0));
   function playCountryTrack(id){
     const track=countries[id]?.audio;
     if(!track)return;
