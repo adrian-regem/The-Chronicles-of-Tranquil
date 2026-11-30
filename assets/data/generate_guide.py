@@ -6,7 +6,8 @@ from openpyxl import load_workbook
 
 SOURCE = Path("assets/data/guide/entries.xlsx")
 TARGET = Path("assets/data/guide/entries.json")
-HEADERS = ["ID объекта", "ID записи", "Имя", "Портрет", "Версия", "Описание", "Теги"]
+HEADERS = ["ID объекта", "ID записи", "Имя/Название", "Портрет", "Версия", "Описание", "Теги"]
+HEADER_ALIASES = {"Имя/Название": {"Имя/Название", "Имя"}}
 ALLOWED_TAGS = {"Биология", "Власть", "История", "Культура", "Магия", "Место", "Объект", "Персонаж", "Религия", "Фракция"}
 
 
@@ -14,8 +15,15 @@ def main() -> None:
     workbook = load_workbook(SOURCE, read_only=True, data_only=True)
     sheet = workbook.active
     headers = [sheet.cell(1, column).value for column in range(1, len(HEADERS) + 1)]
-    if headers != HEADERS:
-        raise ValueError(f"Неверные заголовки таблицы: {headers!r}")
+    normalized_headers = [
+        expected if actual in HEADER_ALIASES.get(expected, {expected}) else actual
+        for actual, expected in zip(headers, HEADERS)
+    ]
+    if normalized_headers != HEADERS:
+        raise ValueError(
+            f"Неверные заголовки таблицы: {headers!r}. "
+            f"Ожидаются: {HEADERS!r}"
+        )
 
     entries = []
     seen_ids = set()
