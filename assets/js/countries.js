@@ -16,6 +16,23 @@
   const panel=root.querySelector("#country-topic-panel"),panelTitle=root.querySelector("#country-topic-title");
   const panelText=root.querySelector("#country-topic-text");
   let selected=null;
+  const visibilityStorageKey="tranquil-countries-interface-hidden";
+  let interfaceHidden=localStorage.getItem(visibilityStorageKey)==="true";
+  const visibilityToggle=root.querySelector("#country-visibility-toggle");
+  function updateInterfaceVisibility(){
+    card.classList.toggle("is-interface-hidden",interfaceHidden);
+    if(visibilityToggle){
+      visibilityToggle.innerHTML='<i data-lucide="'+(interfaceHidden?"eye":"eye-off")+'" aria-hidden="true"></i>';
+      visibilityToggle.setAttribute("aria-label",interfaceHidden?"Показать интерфейс державы":"Скрыть интерфейс державы");
+      visibilityToggle.title=interfaceHidden?"Показать интерфейс державы":"Скрыть интерфейс державы";
+      if(window.lucide)window.lucide.createIcons();
+    }
+    try{localStorage.setItem(visibilityStorageKey,String(interfaceHidden))}catch(error){console.warn("Не удалось сохранить состояние интерфейса:",error)}
+  }
+  visibilityToggle?.addEventListener("click",()=>{
+    interfaceHidden=!interfaceHidden;
+    updateInterfaceVisibility();
+  });
   const volumeControl=root.querySelector("#country-volume");
   const volumeToggle=root.querySelector("#country-volume-toggle");
   const countryAudio=new Audio();
@@ -142,6 +159,7 @@
     root.style.setProperty("--country-accent",countries[id].accent);
     choices.forEach(button=>{const active=button.dataset.country===id;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
     prompt.hidden=true;card.hidden=false;
+    updateInterfaceVisibility();
     revealBackdrop(id);
     name.textContent=countries[id].name;crest.src=countries[id].crest;crest.alt="Герб державы "+countries[id].name;
     setFacts(id);
