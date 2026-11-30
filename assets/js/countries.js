@@ -39,33 +39,55 @@
     const active=topicButtons.find(button=>button.classList.contains("is-active"));
     if(!active||panel.hidden||!panel.classList.contains("is-visible"))return;
     const cardRect=card.getBoundingClientRect(),a=active.getBoundingClientRect(),p=panel.getBoundingClientRect();
-    const ax=a.left+a.width/2-cardRect.left,ay=a.top+a.height/2-cardRect.top;
-    const px=p.left+p.width/2-cardRect.left,py=p.top+p.height/2-cardRect.top;
-    const dx=px-ax,dy=py-ay;
-    let x1,y1,x2,y2,mx,my;
+    const acx=a.left+a.width/2-cardRect.left,acy=a.top+a.height/2-cardRect.top;
+    const pcx=p.left+p.width/2-cardRect.left,pcy=p.top+p.height/2-cardRect.top;
+    const dx=pcx-acx,dy=pcy-acy;
+    let x1,y1,x2,y2,elbowX,elbowY;
     if(Math.abs(dx)>=Math.abs(dy)){
-      const right=dx>0;
-      x1=right?a.right-cardRect.left:a.left-cardRect.left;
-      y1=ay;
-      x2=right?p.left-cardRect.left:p.right-cardRect.left;
-      y2=py;
-      mx=x2;my=y1;
+      const toRight=dx>0;
+      x1=(toRight?a.right:a.left)-cardRect.left;
+      y1=acy;
+      x2=(toRight?p.left:p.right)-cardRect.left;
+      y2=pcy;
+      elbowX=x2;elbowY=y1;
     }else{
-      const down=dy>0;
-      x1=ax;
-      y1=down?a.bottom-cardRect.top:a.top-cardRect.top;
-      x2=px;
-      y2=down?p.top-cardRect.top:p.bottom-cardRect.top;
-      mx=x1;my=y2;
+      const toBottom=dy>0;
+      x1=acx;
+      y1=(toBottom?a.bottom:a.top)-cardRect.top;
+      x2=pcx;
+      y2=(toBottom?p.top:p.bottom)-cardRect.top;
+      elbowX=x1;elbowY=y2;
     }
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
     svg.setAttribute("class","country-connector");svg.setAttribute("viewBox","0 0 "+card.clientWidth+" "+card.clientHeight);
     svg.setAttribute("preserveAspectRatio","none");
     const line=document.createElementNS("http://www.w3.org/2000/svg","polyline");
-    line.setAttribute("points",x1+","+y1+" "+mx+","+my+" "+x2+","+y2);
+    line.setAttribute("points",x1+","+y1+" "+elbowX+","+elbowY+" "+x2+","+y2);
     line.setAttribute("fill","none");line.setAttribute("stroke",countries[selected].accent);
     line.setAttribute("stroke-width","2.2");line.setAttribute("stroke-linecap","round");line.setAttribute("stroke-linejoin","round");
     svg.appendChild(line);card.insertBefore(svg,panel);
+  }
+  function revealBackdrop(id){
+    const previous=card.querySelector(".country-mosaic");
+    if(previous)previous.remove();
+    const mosaic=document.createElement("div");
+    mosaic.className="country-mosaic";
+    const rows=8,columns=8;
+    for(let row=0;row<rows;row++){
+      for(let column=0;column<columns;column++){
+        const tile=document.createElement("span");
+        tile.className="country-mosaic-tile";
+        tile.style.backgroundImage='url("'+countries[id].background+'")';
+        tile.style.backgroundSize=(columns*100)+"% "+(rows*100)+"%";
+        tile.style.backgroundPosition=(column/(columns-1)*100)+"% "+(row/(rows-1)*100)+"%";
+        tile.style.animationDelay=(row*65+column*9)+"ms";
+        mosaic.appendChild(tile);
+      }
+    }
+    backdrop.style.backgroundImage='url("'+countries[id].background+'")';
+    card.appendChild(mosaic);
+    mosaic.addEventListener("animationend",()=>mosaic.remove(),{once:true});
+    setTimeout(()=>mosaic.remove(),1900);
   }
   function showTopic(topic){
     if(!selected)return;
@@ -99,7 +121,7 @@
     root.style.setProperty("--country-accent",countries[id].accent);
     choices.forEach(button=>{const active=button.dataset.country===id;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
     prompt.hidden=true;card.hidden=false;
-    backdrop.style.backgroundImage='url("'+countries[id].background+'")';
+    revealBackdrop(id);
     name.textContent=countries[id].name;crest.src=countries[id].crest;crest.alt="Герб державы "+countries[id].name;
     setFacts(id);
     const old=card.querySelector(".country-connector");if(old)old.remove();
@@ -107,7 +129,6 @@
     topicButtons.forEach(button=>button.classList.remove("is-active"));
     card.classList.remove("is-switching","is-entering");void card.offsetWidth;card.classList.add("is-entering");
     if(lastTopic)showTopic(lastTopic);
-    card.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   }
   choices.forEach(button=>button.addEventListener("click",()=>selectCountry(button.dataset.country)));
   topicButtons.forEach(button=>button.addEventListener("click",()=>{
