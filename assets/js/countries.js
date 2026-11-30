@@ -1,10 +1,10 @@
 (() => {
   const countries = {
-    kartrad:{name:"Картрад",column:1,accent:"#65a4a2",crest:"/assets/images/countries/Герб Картрада вектор.png",background:"/assets/images/countries/backgrounds/kartrad%20capital.png",audio:"/assets/audio/countries/Kartrad%20OST.mp3"},
-    ansprand:{name:"Анспранд",column:2,accent:"#d4b94f",crest:"/assets/images/countries/Герб Анспранда.png",background:"/assets/images/countries/backgrounds/ansprand%20capital.png",audio:"/assets/audio/countries/Ansprand%20OST.mp3"},
-    rupid:{name:"Рупид",column:3,accent:"#6c8fc4",crest:"/assets/images/countries/Герб Рупида.png",background:"/assets/images/countries/backgrounds/rupid%20capital.png",audio:"/assets/audio/countries/Rupid%20OST.mp3"},
-    "marmagon-union":{name:"Мармагония",column:4,accent:"#c45b43",crest:"/assets/images/countries/Герб Мармагонии вектор.png",background:"/assets/images/countries/backgrounds/marmagon-union%20capital.png",audio:"/assets/audio/countries/Marmagon%20Union%20OST.mp3"},
-    "rodda-kirah":{name:"Родда-Кира",column:5,accent:"#76a66f",crest:"/assets/images/countries/Герб Родда-Киры вектор.png",background:"/assets/images/countries/backgrounds/rodda-kirah%20capital.png",audio:"/assets/audio/countries/Rodda-Kirah%20OST.mp3"}
+    kartrad:{name:"Картрад",column:1,accent:"#65a4a2",crest:"/assets/images/countries/Герб Картрада вектор.png",background:"/assets/images/countries/backgrounds/kartrad%20capital.png",audio:"/assets/audio/Kartrad%20OST.mp3"},
+    ansprand:{name:"Анспранд",column:2,accent:"#d4b94f",crest:"/assets/images/countries/Герб Анспранда.png",background:"/assets/images/countries/backgrounds/ansprand%20capital.png",audio:"/assets/audio/Ansprand%20OST.mp3"},
+    rupid:{name:"Рупид",column:3,accent:"#6c8fc4",crest:"/assets/images/countries/Герб Рупида.png",background:"/assets/images/countries/backgrounds/rupid%20capital.png",audio:"/assets/audio/Rupid%20OST.mp3"},
+    "marmagon-union":{name:"Мармагония",column:4,accent:"#c45b43",crest:"/assets/images/countries/Герб Мармагонии вектор.png",background:"/assets/images/countries/backgrounds/marmagon-union%20capital.png",audio:"/assets/audio/Marmagon%20Union%20OST.mp3"},
+    "rodda-kirah":{name:"Родда-Кира",column:5,accent:"#76a66f",crest:"/assets/images/countries/Герб Родда-Киры вектор.png",background:"/assets/images/countries/backgrounds/rodda-kirah%20capital.png",audio:"/assets/audio/Rodda-Kirah%20OST.mp3"}
   };
   const topicAliases={"Краткая сводка":["Краткая сводка","Краткая справка","Справка"],"Военные силы":["Военные силы","Военное устройство"]};
   const root=document.querySelector(".countries-page");
