@@ -6,7 +6,7 @@
     "marmagon-union":{name:"Мармагония",column:4,accent:"#c45b43",crest:"/assets/images/countries/Герб Мармагонии вектор.png",background:"/assets/images/countries/backgrounds/marmagon-union%20capital.png"},
     "rodda-kirah":{name:"Родда-Кира",column:5,accent:"#76a66f",crest:"/assets/images/countries/Герб Родда-Киры вектор.png",background:"/assets/images/countries/backgrounds/rodda-kirah%20capital.png"}
   };
-  const topicAliases={"Краткая сводка":["Краткая сводка","Краткая справка","Справка"]};
+  const topicAliases={"Краткая сводка":["Краткая сводка","Краткая справка","Справка"],"Военные силы":["Военные силы","Военное устройство"]};
   const root=document.querySelector(".countries-page");
   if(!root)return;
   const card=root.querySelector("#country-card"),prompt=root.querySelector("#country-prompt");
