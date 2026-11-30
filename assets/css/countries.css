@@ -242,3 +242,11 @@
   .country-topic-icon{height:15px;flex-basis:15px}
   .country-topic-icon svg{width:15px;height:15px}
 }
+
+/* Slightly larger topic icons with a consistent visual weight. */
+.country-topic-icon{height:23px;flex-basis:23px}
+.country-topic-icon svg{width:23px;height:23px;stroke-width:1.7}
+@media(max-width:760px){
+  .country-topic-icon{height:18px;flex-basis:18px}
+  .country-topic-icon svg{width:18px;height:18px;stroke-width:1.7}
+}
