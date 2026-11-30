@@ -86,8 +86,7 @@
     }
     backdrop.style.backgroundImage='url("'+countries[id].background+'")';
     card.appendChild(mosaic);
-    mosaic.addEventListener("animationend",()=>mosaic.remove(),{once:true});
-    setTimeout(()=>mosaic.remove(),1900);
+    setTimeout(()=>mosaic.remove(),1550);
   }
   function showTopic(topic){
     if(!selected)return;
