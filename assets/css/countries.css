@@ -90,3 +90,41 @@
 .country-topics button:hover,.country-topics button.is-active{background:color-mix(in srgb,var(--country-accent) 58%,rgba(7,16,17,.48))}
 .country-topic-panel{top:56%;width:min(46.8%,630px);max-height:64%}
 @media(max-width:760px){.country-topic-panel{top:57%;width:52.2%;max-height:62%}}
+
+
+/* Country explorer: compact heading, sequential entrance and mosaic backdrop. */
+.country-topline{top:1.8%}
+.country-heading h2{animation:none}
+.country-motto{margin:.45% 0 .65%}
+.country-orbit{top:15.5%;z-index:1}
+.country-topic-panel{width:min(42.1%,570px);padding:1.8vw 3.05vw}
+.country-topic-panel h3{margin-bottom:9px}
+.country-topic-panel #country-topic-text{line-height:1.48}
+.country-mosaic{position:absolute;z-index:0;inset:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));overflow:hidden;pointer-events:none}
+.country-mosaic-tile{display:block;min-width:0;min-height:0;background-repeat:no-repeat;opacity:0;animation:country-mosaic-tile-in .48s ease-out both}
+@keyframes country-mosaic-tile-in{0%{opacity:0;transform:scale(.88);filter:brightness(1.5)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+.country-card.is-entering .country-heading h2{animation:country-content-in .48s ease both;animation-delay:0s}
+.country-card.is-entering .country-central-crest{animation:country-crest-in .62s ease both;animation-delay:.24s}
+.country-card.is-entering .country-motto{animation:country-content-in .48s ease both;animation-delay:.55s}
+.country-card.is-entering .country-facts{animation:country-content-in .48s ease both;animation-delay:.72s}
+.country-card.is-entering .country-topics button{animation:country-content-in .42s ease both;animation-delay:calc(.88s + (var(--topic-order, 0) * 65ms))}
+.country-topics button:nth-child(1){--topic-order:0}
+.country-topics button:nth-child(2){--topic-order:1}
+.country-topics button:nth-child(3){--topic-order:2}
+.country-topics button:nth-child(4){--topic-order:3}
+.country-topics button:nth-child(5){--topic-order:4}
+.country-topics button:nth-child(6){--topic-order:5}
+.country-topics button:nth-child(7){--topic-order:6}
+.country-topics button:nth-child(8){--topic-order:7}
+.country-topics button:nth-child(9){--topic-order:8}
+@keyframes country-content-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes country-crest-in{from{opacity:0;transform:translate(-50%,-46%) scale(.9)}to{opacity:.85;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:760px){
+ .country-topline{top:1.8%}
+ .country-motto{margin:.5% 0 .7%}
+ .country-orbit{top:17%}
+ .country-topic-panel{width:47%;padding:2.1vw 3vw}
+ .country-topic-panel h3{margin-bottom:6px}
+ .country-topic-panel #country-topic-text{line-height:1.32}
+}
+@media(prefers-reduced-motion:reduce){.country-mosaic-tile{animation:none!important;opacity:1!important}.country-card.is-entering .country-heading h2,.country-card.is-entering .country-central-crest,.country-card.is-entering .country-motto,.country-card.is-entering .country-facts,.country-card.is-entering .country-topics button{animation:none!important}}
