@@ -250,3 +250,9 @@
   .country-topic-icon{height:18px;flex-basis:18px}
   .country-topic-icon svg{width:18px;height:18px;stroke-width:1.7}
 }
+
+
+/* Lucide topic icons: one library, shared dimensions and stroke treatment. */
+.country-topic-icon i{display:block;width:23px;height:23px}
+.country-topic-icon svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.country-topic-icon i,.country-topic-icon svg{width:18px;height:18px}}
