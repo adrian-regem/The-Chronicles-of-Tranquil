@@ -202,3 +202,43 @@
   .country-topic-panel #country-topic-text{line-height:1.28}
   .country-topic-panel p{margin-bottom:4px}
 }
+
+
+/* Topic buttons: consistent line icons and clearance below country facts. */
+.country-orbit{top:11%}
+.country-topics button:nth-child(1){--y:9%}
+.country-topics button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-height:74px;
+  padding:7px 10px;
+}
+.country-topic-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:19px;
+  flex:0 0 19px;
+  color:currentColor;
+}
+.country-topic-icon svg{
+  display:block;
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.country-topic-label{display:block}
+@media(max-width:760px){
+  .country-orbit{top:12%}
+  .country-topics button:nth-child(1){--y:10%}
+  .country-topics button{min-height:58px;padding:4px 3px;gap:2px}
+  .country-topic-icon{height:15px;flex-basis:15px}
+  .country-topic-icon svg{width:15px;height:15px}
+}
