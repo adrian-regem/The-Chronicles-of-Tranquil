@@ -2664,3 +2664,9 @@ body.lore-page .guide-results-count{
 @media(max-width:600px){
   body.lore-page .guide-results-count{margin-top:16px;padding:0 12px 10px;font-size:10px}
 }
+
+
+/* Guide progress: dim covers of books beyond the selected reading position. */
+.guide-progress-point.is-book-unselected img{
+  filter:brightness(.7);
+}
