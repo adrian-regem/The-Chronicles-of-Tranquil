@@ -128,3 +128,7 @@
  .country-topic-panel #country-topic-text{line-height:1.32}
 }
 @media(prefers-reduced-motion:reduce){.country-mosaic-tile{animation:none!important;opacity:1!important}.country-card.is-entering .country-heading h2,.country-card.is-entering .country-central-crest,.country-card.is-entering .country-motto,.country-card.is-entering .country-facts,.country-card.is-entering .country-topics button{animation:none!important}}
+
+/* Preserve the orbital centering transform while topic buttons animate in. */
+.country-card.is-entering .country-topics button{animation-name:country-topic-in}
+@keyframes country-topic-in{from{opacity:0;transform:translate(-50%,-42%)}to{opacity:1;transform:translate(-50%,-50%)}}
