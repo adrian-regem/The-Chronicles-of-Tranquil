@@ -291,3 +291,18 @@
   outline-offset:3px;
 }
 .country-audio-label svg{display:block}
+
+
+/* Requested refinement: reduce topic-button opacity and backdrop blur. */
+.country-topics button{
+  background:color-mix(in srgb,var(--country-accent) 27%,rgba(5,12,13,.24));
+}
+.country-topics button:hover,.country-topics button.is-active{
+  background:color-mix(in srgb,var(--country-accent) 25%,rgba(5,12,13,.35));
+}
+.country-backdrop{filter:blur(3.2px)}
+.country-card.is-entering .country-backdrop{animation-name:country-backdrop-in}
+@keyframes country-backdrop-in{
+  from{filter:blur(0);transform:scale(1)}
+  to{filter:blur(3.2px);transform:scale(1.012)}
+}
