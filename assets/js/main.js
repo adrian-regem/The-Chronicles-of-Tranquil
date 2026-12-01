@@ -588,7 +588,7 @@ if(quoteRoot){
  const bookNames=["Порабощение","Артефакт","Золотые крылья"];
   const bookSourceTitles={"Порабощение":'"Хроники Транквила. Порабощение"',"Артефакт":'"Хроники Транквила. Артефакт"',"Золотые крылья":'"Золотые крылья"'};
  const themeNames=["Размышления","Чувства","Мрак","Остроумие"];
-  let quoteRecords=[],activeQuote=null,selectedBooks=["Порабощение"],selectedThemes=[...themeNames],lastQuoteId=null,backgroundIndex=0,crestIndex=0;
+  let quoteRecords=[],activeQuote=null,selectedBooks=["Порабощение"],selectedThemes=[...themeNames],lastQuoteId=null,backgroundIndex=0,crestIndex=0,typeTimer=null;
  const crestFiles=["Герб Картрада вектор.png","Герб Анспранда.png","Герб Мармагонии вектор.png","Герб Рупида.png","Герб Родда-Киры вектор.png"];
  const crestImages=crestFiles.map(file=>{const img=new Image();img.src="/assets/images/countries/"+encodeURIComponent(file)+"?v=20261125-white-crests";return img;});
  crestImages.forEach(img=>img.addEventListener("load",()=>{if(!imagePanel.hidden&&activeQuote)drawQuoteImage();}));
@@ -639,15 +639,25 @@ if(quoteRoot){
    button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active));
   });
  }
- function showQuote(record){
+ function showQuote(record,animate=true){
   activeQuote=record;lastQuoteId=record.id;
   if(quoteCounter)quoteCounter.textContent=String(record.id)+"/"+quoteRecords.length;
   document.querySelector(".quote-display")?.classList.remove("is-message");
+  if(typeTimer)clearInterval(typeTimer);
   const full=String(record.quote||"").trim();
   quoteSource.textContent=record.source||"";
-  quoteText.textContent=full;
+  if(!animate){quoteText.textContent=full;return;}
+  const words=full.split(/\s+/);
+  const fragments=words.map((word,index)=>{
+   const span=document.createElement("span");
+   span.className="quote-word";span.textContent=word+(index<words.length-1?" ":"");
+   span.style.animationDelay=(index*105)+"ms";
+   return span;
+  });
+  quoteText.replaceChildren(...fragments);
  }
  function showQuoteMessage(message){
+  if(typeTimer)clearInterval(typeTimer);
   activeQuote=null;if(quoteCounter)quoteCounter.textContent="";quoteText.textContent=message;quoteSource.textContent="";
   document.querySelector(".quote-display")?.classList.add("is-message");
   quoteStatus.textContent="";imageStatus.textContent="";imagePanel.hidden=true;
@@ -700,7 +710,7 @@ if(quoteRoot){
   ctx.textAlign="left";ctx.textBaseline="top";
   ctx.fillStyle=light?"rgba(49,95,101,.20)":"rgba(240,243,239,.20)";
   ctx.font="700 "+(minSide*1.76)+"px 'PT Sans',Arial,sans-serif";
-  ctx.fillText("“",-minSide*.04,-minSide*.16);
+  ctx.fillText("“",-minSide*.04,-minSide*.34);
   ctx.restore();
   const quote=String(activeQuote.quote||"").trim();
   const left=style==="editorial"?frameX+minSide*.095:style==="dossier"?frameX+minSide*.22:style==="split"?w*.43:style==="poster"?frameX+minSide*.035:portrait?innerX:frameX+minSide*.075;
