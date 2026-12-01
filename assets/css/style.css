@@ -2673,7 +2673,13 @@ body.lore-page .guide-results-count{
 
 
 /* ===== Главная: жанр и сеттинг ===== */
-body:not(.page-shell) .intro{padding-bottom:54px;text-align:left}\nbody:not(.page-shell) .intro .section-lead{max-width:920px;margin:0 0 18px;text-align:left}\nbody:not(.page-shell) .intro .eyebrow,body:not(.page-shell) .intro h2{text-align:center}\n.intro-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin:34px auto 0}\n.intro-actions .intro-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 26px;border:1px solid rgba(62,126,125,.62);border-radius:3px;background:rgba(62,126,126,.2);color:#b8d8d6;font:700 12px/1.25 "PT Sans",Arial,sans-serif;letter-spacing:.08em;text-align:center;text-transform:uppercase;white-space:normal;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}\n.intro-actions .intro-action:hover{border-color:#8fc4bf;background:rgba(62,126,126,.34);box-shadow:0 0 18px rgba(62,126,126,.16)}\n.intro-actions .intro-action span{flex:0 0 auto;font-size:16px;line-height:1}
+body:not(.page-shell) .intro{padding-bottom:54px;text-align:left}
+body:not(.page-shell) .intro .section-lead{max-width:920px;margin:0 0 18px;text-align:left}
+body:not(.page-shell) .intro .eyebrow,body:not(.page-shell) .intro h2{text-align:center}
+.intro-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin:34px auto 0}
+.intro-actions .intro-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 26px;border:1px solid rgba(62,126,125,.62);border-radius:3px;background:rgba(62,126,126,.2);color:#b8d8d6;font:700 12px/1.25 "PT Sans",Arial,sans-serif;letter-spacing:.08em;text-align:center;text-transform:uppercase;white-space:normal;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.intro-actions .intro-action:hover{border-color:#8fc4bf;background:rgba(62,126,126,.34);box-shadow:0 0 18px rgba(62,126,126,.16)}
+.intro-actions .intro-action span{flex:0 0 auto;font-size:16px;line-height:1}
 .world-profile{margin-bottom:32px;padding:56px 8vw 60px;background:linear-gradient(145deg,rgba(62,126,126,.11),rgba(12,21,22,.98) 72%);border-block:1px solid rgba(62,126,125,.2);text-align:center}
 .world-profile-inner{max-width:980px;margin:0 auto}
 .world-profile h2{margin:12px 0 22px;color:var(--text);font-size:clamp(38px,5vw,58px)}
@@ -2688,4 +2694,30 @@ body:not(.page-shell) .intro{padding-bottom:54px;text-align:left}\nbody:not(.pag
  .world-profile-stats{font-size:12px;line-height:2}
  .quote-generator-description{font-size:13px;margin-top:-18px}
 }
-\n/* Homepage typography and spacing adjustments */\nbody:not(.page-shell) .brand-name span{color:#8fc4bf}\n@media(max-width:680px){.intro-actions{gap:10px;margin-top:26px}.intro-actions .intro-action{flex:1 1 100%;max-width:320px;min-height:46px;padding:12px 18px}.world-profile-description{font-size:15px}}\n
+
+/* Homepage typography and spacing adjustments */
+body:not(.page-shell) .brand-name span{color:#8fc4bf}
+@media(max-width:680px){.intro-actions{gap:10px;margin-top:26px}.intro-actions .intro-action{flex:1 1 100%;max-width:320px;min-height:46px;padding:12px 18px}.world-profile-description{font-size:15px}}
+
+
+/* Homepage corrections: centered welcome, clear accent and robust CTA buttons. */
+body:not(.page-shell) .intro .intro-welcome{text-align:center}
+body:not(.page-shell) .intro h2 .intro-title-accent{color:#8fc4bf}
+body:not(.page-shell) .intro-actions{display:flex!important;justify-content:center!important;align-items:center!important;width:100%;text-align:center!important}
+body:not(.page-shell) .intro-actions .intro-action{display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;min-width:190px;min-height:50px;padding:13px 25px;border:1px solid rgba(101,164,162,.72);border-radius:3px;background:rgba(62,126,126,.22);color:#b8d8d6;text-align:center;line-height:1.25;white-space:normal}
+body:not(.page-shell) .intro-actions .intro-action:hover{background:rgba(62,126,126,.36);border-color:#8fc4bf}
+.world-profile-stats{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 7px;max-width:100%;text-align:center}
+.world-profile-stats .stats-group{display:inline-flex;flex-wrap:nowrap;align-items:baseline;gap:0;white-space:nowrap}
+.world-profile-stats .stat-item{white-space:nowrap}
+.world-profile-stats .stats-separator{display:inline-block;padding:0 7px;color:#648e8b}
+.world-profile-stats .stats-separator.is-hidden{display:none}
+.world-profile-stats .stats-group-break{display:block;flex-basis:100%;height:0}
+@media(max-width:680px){
+ .world-profile-stats{display:flex;justify-content:center;gap:0 0}
+ .world-profile-stats .stats-group{display:contents}
+ .world-profile-stats .stats-group-break{display:none}
+ .world-profile-stats .stat-item{white-space:nowrap}
+ .world-profile-stats .stats-separator{padding:0 5px}
+ body:not(.page-shell) .intro-actions{gap:10px}
+ body:not(.page-shell) .intro-actions .intro-action{flex:1 1 100%;width:min(100%,320px);min-width:0;max-width:320px}
+}
