@@ -691,13 +691,13 @@ if(quoteRoot){
   if(line)lines.push(line);return lines;
  }
  function drawDecorativeQuote(ctx,w,minSide,light){
-   const canvasWidth=imageCanvas.getBoundingClientRect().width||imageCanvas.clientWidth||window.innerWidth||w;
-   const layoutWidth=window.innerWidth||canvasWidth;
+   const canvasWidth=imageCanvas.getBoundingClientRect().width||imageCanvas.clientWidth||w;
+   const layoutWidth=document.documentElement.clientWidth||window.innerWidth||canvasWidth;
    const visualWidth=window.visualViewport?.width||layoutWidth;
    const screenShortSide=window.screen?Math.min(window.screen.width||layoutWidth,window.screen.height||layoutWidth):layoutWidth;
-   const isSmallTouchDevice=Number(navigator.maxTouchPoints||0)>0&&screenShortSide<681;
-   const isDesktopQuote=!isSmallTouchDevice&&Math.min(canvasWidth,layoutWidth,visualWidth)>=681;
-   const y=-minSide*(isDesktopQuote ? .025 : .265);
+   const isSmallTouchDevice=Number(navigator.maxTouchPoints||0)>0&&screenShortSide<=680;
+   const isMobileQuote=Math.min(canvasWidth,layoutWidth,visualWidth)<=680||isSmallTouchDevice;
+   const y=-minSide*(isMobileQuote ? .265 : .025);
    ctx.save();
    ctx.textAlign="left";
    ctx.textBaseline="top";
