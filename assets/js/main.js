@@ -697,11 +697,12 @@ if(quoteRoot){
    const layoutWidth=window.innerWidth||canvasWidth;
    const visualWidth=window.visualViewport?.width||layoutWidth;
    const isDesktopQuote=Math.min(canvasWidth,layoutWidth,visualWidth)>=681;
-   const targetBaselineY=-minSide*(isDesktopQuote?.025:.265);
+   const targetBaselineY=-minSide*(isDesktopQuote ? .025 : .265);
    const sampleY=minSide*.35;
+   // Measure the rendered glyph itself. TextMetrics ascent values for this character may be negative or unsupported.
    try{
     const markCanvas=document.createElement("canvas");
-    markCanvas.width=w;markCanvas.height=Math.ceil(minSide*2.5);
+    markCanvas.width=w;markCanvas.height=Math.ceil(minSide*1.8);
     const markContext=markCanvas.getContext("2d");
     if(!markContext)throw new Error("Canvas context unavailable");
     markContext.textAlign="left";
