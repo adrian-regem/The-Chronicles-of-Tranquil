@@ -696,7 +696,9 @@ if(quoteRoot){
    const canvasWidth=imageCanvas.getBoundingClientRect().width||imageCanvas.clientWidth||window.innerWidth||w;
    const layoutWidth=window.innerWidth||canvasWidth;
    const visualWidth=window.visualViewport?.width||layoutWidth;
-   const isDesktopQuote=Math.min(canvasWidth,layoutWidth,visualWidth)>=681;
+   const screenShortSide=window.screen?Math.min(window.screen.width||layoutWidth,window.screen.height||layoutWidth):layoutWidth;
+   const isSmallTouchDevice=Number(navigator.maxTouchPoints||0)>0&&screenShortSide<681;
+   const isDesktopQuote=!isSmallTouchDevice&&Math.min(canvasWidth,layoutWidth,visualWidth)>=681;
    const targetBaselineY=-minSide*(isDesktopQuote ? .025 : .265);
    const sampleY=minSide*.35;
    // Measure the rendered glyph itself. TextMetrics ascent values for this character may be negative or unsupported.
