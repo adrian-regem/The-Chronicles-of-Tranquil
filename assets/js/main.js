@@ -392,7 +392,7 @@ if(guideRoot){
    const pointBookOrder=bookOrder.get(pointStage?.book);
    point.classList.toggle("is-past",n<guideProgress);
    point.classList.toggle("is-current",n===guideProgress);
-   point.classList.toggle("is-book-unselected",currentBookOrder!==undefined&&pointBookOrder!==undefined&&pointBookOrder>currentBookOrder);
+   point.classList.toggle("is-book-unselected",n>guideProgress&&pointBookOrder!==undefined);
   });
  }
  function makeSnapshots(records){
