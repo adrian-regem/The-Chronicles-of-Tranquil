@@ -2710,7 +2710,7 @@ body:not(.page-shell) .intro-actions .intro-action:hover{background:rgba(62,126,
 .world-profile-stats .stats-group{display:inline-flex;flex-wrap:nowrap;align-items:baseline;gap:0;white-space:nowrap}
 .world-profile-stats .stat-item{white-space:nowrap}
 .world-profile-stats .stats-separator{display:inline-block;padding:0 7px;color:#648e8b}
-.world-profile-stats .stats-separator.is-hidden{display:none}
+.world-profile-stats .stats-separator.is-hidden{visibility:hidden}
 .world-profile-stats .stats-group-break{display:block;flex-basis:100%;height:0}
 @media(max-width:680px){
  .world-profile-stats{display:flex;justify-content:center;gap:0 0}
