@@ -2670,3 +2670,21 @@ body.lore-page .guide-results-count{
 .guide-progress-point.is-book-unselected img{
   filter:brightness(.7);
 }
+
+
+/* ===== Главная: жанр и сеттинг ===== */
+body:not(.page-shell) .intro .section-lead{max-width:920px;margin:0 auto 18px}
+.world-profile{padding:82px 8vw 88px;background:linear-gradient(145deg,rgba(62,126,126,.11),rgba(12,21,22,.98) 72%);border-block:1px solid rgba(62,126,125,.2);text-align:center}
+.world-profile-inner{max-width:980px;margin:0 auto}
+.world-profile h2{margin:12px 0 22px;color:var(--text);font-size:clamp(38px,5vw,58px)}
+.world-profile-genre{margin:0;color:#e1eeee;font:500 clamp(28px,3.5vw,40px)/1.2 'Yanone Kaffeesatz',sans-serif}
+.world-profile-subgenre{margin:5px 0 28px;color:#8fc4bf;font-size:13px;letter-spacing:.08em}
+.world-profile-description{max-width:850px;margin:0 auto 22px;color:#c3d0d0;font-size:14px;line-height:1.9}
+.world-profile-stats{margin:28px auto;color:#a5d4d1;font-size:12px;line-height:2.2;letter-spacing:.035em}
+.world-profile-stats span{padding:0 5px;color:#648e8b}
+.quote-generator-description{max-width:720px;margin:-16px auto 34px;color:var(--muted);font-size:14px;line-height:1.85}
+@media(max-width:680px){
+ .world-profile{padding:64px 7vw 68px}
+ .world-profile-stats{font-size:11px;line-height:2}
+ .quote-generator-description{font-size:13px;margin-top:-18px}
+}
