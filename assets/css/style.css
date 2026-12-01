@@ -2744,7 +2744,7 @@ body.lore-page .guide-downloads { margin-top: 26px; }
 
 /* Fixed square return-to-search control beside the dictionary cards */
 .guide-back-to-search{
- position:fixed;top:50%;left:8px;z-index:1200;
+ position:fixed;top:104px;left:8px;z-index:1200;
  display:flex;align-items:center;justify-content:center;
  width:42px;height:42px;padding:0;
  border:1px solid rgba(101,164,162,.78);border-radius:4px;
@@ -2752,10 +2752,9 @@ body.lore-page .guide-downloads { margin-top: 26px; }
  box-shadow:0 5px 22px rgba(0,0,0,.42);
  font:400 27px/1 "PT Sans",Arial,sans-serif;
  cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;
- transform:translateY(-50%);
- transition:opacity .22s ease,visibility .22s ease,transform .22s ease,background .22s ease,border-color .22s ease;
+ transition:opacity .22s ease,visibility .22s ease,background .22s ease,border-color .22s ease;
 }
-.guide-back-to-search.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-50%);animation:guide-arrow-float 1.8s ease-in-out infinite}
+.guide-back-to-search.is-visible{opacity:1;visibility:visible;pointer-events:auto;animation:guide-arrow-float 1.8s ease-in-out infinite}
 .guide-back-to-search:hover{background:rgba(62,126,126,.42);border-color:#9ac9c7}
 .guide-back-to-search:focus-visible{outline:2px solid var(--teal-bright);outline-offset:4px}
 @keyframes guide-arrow-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
