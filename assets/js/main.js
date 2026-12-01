@@ -708,14 +708,10 @@ if(quoteRoot){
   }
   ctx.save();
   ctx.textAlign="left";
+  ctx.textBaseline="top";
   ctx.fillStyle=light?"rgba(49,95,101,.20)":"rgba(240,243,239,.20)";
   ctx.font="700 "+(minSide*1.76)+"px 'PT Sans',Arial,sans-serif";
-  const quoteMetrics=ctx.measureText("“");
-  const isDesktopQuote=window.matchMedia("(min-width:681px)").matches;
-  const originalMobileGlyphTop=-minSide*.115+(quoteMetrics.fontBoundingBoxAscent-quoteMetrics.actualBoundingBoxAscent);
-  const glyphTop=isDesktopQuote?-minSide*.025+(quoteMetrics.fontBoundingBoxAscent-quoteMetrics.actualBoundingBoxAscent):originalMobileGlyphTop-minSide*.15;
-  ctx.textBaseline="alphabetic";
-  ctx.fillText("“",-minSide*.04,glyphTop+quoteMetrics.actualBoundingBoxAscent);
+  ctx.fillText("“",-minSide*.04,window.matchMedia("(min-width:681px)").matches?-minSide*.025:-minSide*.115);
   ctx.restore();
   const quote=String(activeQuote.quote||"").trim();
   const left=style==="editorial"?frameX+minSide*.095:style==="dossier"?frameX+minSide*.22:style==="split"?w*.43:style==="poster"?frameX+minSide*.035:portrait?innerX:frameX+minSide*.075;
