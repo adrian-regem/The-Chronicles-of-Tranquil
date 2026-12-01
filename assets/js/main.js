@@ -324,6 +324,7 @@ if(guideRoot){
  const guideResults=document.querySelector("#guide-results");
  const guideResultsCount=document.querySelector("#guide-results-count");
  const guideSearchBlock=document.querySelector(".guide-search-block");
+ const guideResultsArea=document.querySelector("#guide-results");
  const guideBackToSearch=document.createElement("button");
  guideBackToSearch.type="button";
  guideBackToSearch.className="guide-back-to-search";
@@ -332,8 +333,13 @@ if(guideRoot){
  guideBackToSearch.hidden=true;
  document.body.append(guideBackToSearch);
  const updateGuideBackToSearch=()=>{
-  if(!guideSearchBlock)return;
+  if(!guideSearchBlock||!guideResultsArea)return;
   const searchTop=guideSearchBlock.getBoundingClientRect().top;
+  const cards=guideResultsArea.querySelector(".guide-card-grid")||guideResultsArea;
+  const cardsLeft=cards.getBoundingClientRect().left;
+  const buttonWidth=window.matchMedia("(max-width:680px)").matches?32:44;
+  const left=Math.max(4,cardsLeft-buttonWidth-8);
+  guideBackToSearch.style.left=left+"px";
   guideBackToSearch.classList.toggle("is-visible",searchTop<0);
   guideBackToSearch.hidden=searchTop>=0;
  };
