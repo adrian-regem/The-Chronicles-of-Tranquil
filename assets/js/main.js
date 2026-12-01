@@ -691,52 +691,19 @@ if(quoteRoot){
   if(line)lines.push(line);return lines;
  }
  function drawDecorativeQuote(ctx,w,minSide,light){
-   const color=light?"rgba(49,95,101,.20)":"rgba(240,243,239,.20)";
-   const font="700 "+(minSide*1.76)+"px 'PT Sans',Arial,sans-serif";
    const canvasWidth=imageCanvas.getBoundingClientRect().width||imageCanvas.clientWidth||window.innerWidth||w;
    const layoutWidth=window.innerWidth||canvasWidth;
    const visualWidth=window.visualViewport?.width||layoutWidth;
    const screenShortSide=window.screen?Math.min(window.screen.width||layoutWidth,window.screen.height||layoutWidth):layoutWidth;
    const isSmallTouchDevice=Number(navigator.maxTouchPoints||0)>0&&screenShortSide<681;
    const isDesktopQuote=!isSmallTouchDevice&&Math.min(canvasWidth,layoutWidth,visualWidth)>=681;
-   const targetBaselineY=-minSide*(isDesktopQuote ? .025 : .265);
-   const sampleY=minSide*.35;
-   // Measure the rendered glyph itself. TextMetrics ascent values for this character may be negative or unsupported.
-   try{
-    const markCanvas=document.createElement("canvas");
-    markCanvas.width=w;markCanvas.height=Math.ceil(minSide*1.8);
-    const markContext=markCanvas.getContext("2d");
-    if(!markContext)throw new Error("Canvas context unavailable");
-    markContext.textAlign="left";
-    markContext.textBaseline="top";
-    markContext.fillStyle=color;
-    markContext.font=font;
-    markContext.fillText("“",-minSide*.04,sampleY);
-    const pixels=markContext.getImageData(0,0,w,markCanvas.height).data;
-    let minX=w,minY=markCanvas.height,maxX=-1,maxY=-1;
-    for(let y=0;y<markCanvas.height;y++){
-     for(let x=0;x<w;x++){
-      if(pixels[(y*w+x)*4+3]===0)continue;
-      if(x<minX)minX=x;
-      if(x>maxX)maxX=x;
-      if(y<minY)minY=y;
-      if(y>maxY)maxY=y;
-     }
-    }
-    if(maxX>=minX&&maxY>=minY){
-     const markWidth=maxX-minX+1,markHeight=maxY-minY+1;
-     const glyphTopOffset=minY-sampleY;
-     const targetGlyphTop=glyphTopOffset+targetBaselineY;
-     ctx.drawImage(markCanvas,minX,minY,markWidth,markHeight,minX,targetGlyphTop,markWidth,markHeight);
-     return;
-    }
-   }catch(error){}
+   const y=-minSide*(isDesktopQuote ? .025 : .265);
    ctx.save();
    ctx.textAlign="left";
    ctx.textBaseline="top";
-   ctx.fillStyle=color;
-   ctx.font=font;
-   ctx.fillText("“",-minSide*.04,targetBaselineY);
+   ctx.fillStyle=light?"rgba(49,95,101,.20)":"rgba(240,243,239,.20)";
+   ctx.font="700 "+(minSide*1.76)+"px 'PT Sans',Arial,sans-serif";
+   ctx.fillText("“",-minSide*.04,y);
    ctx.restore();
   }
   function drawQuoteImage(){
