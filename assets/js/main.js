@@ -323,6 +323,28 @@ if(guideRoot){
  const guideTagOptions=document.querySelector("#guide-tag-options");
  const guideResults=document.querySelector("#guide-results");
  const guideResultsCount=document.querySelector("#guide-results-count");
+ const guideSearchBlock=document.querySelector(".guide-search-block");
+ const guideBackToSearch=document.createElement("button");
+ guideBackToSearch.type="button";
+ guideBackToSearch.className="guide-back-to-search";
+ guideBackToSearch.setAttribute("aria-label","Вернуться к поиску по справочнику");
+ guideBackToSearch.innerHTML='<span aria-hidden="true">↑</span>';
+ guideBackToSearch.hidden=true;
+ document.body.append(guideBackToSearch);
+ const updateGuideBackToSearch=()=>{
+  if(!guideSearchBlock)return;
+  const searchTop=guideSearchBlock.getBoundingClientRect().top;
+  guideBackToSearch.classList.toggle("is-visible",searchTop<0);
+  guideBackToSearch.hidden=searchTop>=0;
+ };
+ guideBackToSearch.addEventListener("click",()=>{
+  if(!guideSearchBlock)return;
+  const targetTop=window.scrollY+guideSearchBlock.getBoundingClientRect().top-20;
+  window.scrollTo({top:targetTop,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ });
+ window.addEventListener("scroll",updateGuideBackToSearch,{passive:true});
+ window.addEventListener("resize",updateGuideBackToSearch,{passive:true});
+ updateGuideBackToSearch();
  const guideStages=[
   {book:"Порабощение",phase:"Повествование",cover:"Обложка Порабощение.png"},
   {book:"Порабощение",phase:"Финал",cover:"Обложка Порабощение.png"},
