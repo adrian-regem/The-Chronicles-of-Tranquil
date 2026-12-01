@@ -2734,9 +2734,3 @@ body:not(.page-shell) .intro .section-lead {
     max-width:none;
   }
 }
-
-/* Mobile quote rendering: avoid per-word compositing artifacts while scrolling. */
-.quote-word {
-  opacity:1 !important;
-  animation:none !important;
-}
