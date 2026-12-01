@@ -588,10 +588,23 @@ if(quoteRoot){
  const bookNames=["Порабощение","Артефакт","Золотые крылья"];
   const bookSourceTitles={"Порабощение":'"Хроники Транквила. Порабощение"',"Артефакт":'"Хроники Транквила. Артефакт"',"Золотые крылья":'"Золотые крылья"'};
  const themeNames=["Размышления","Чувства","Мрак","Остроумие"];
-  let quoteRecords=[],activeQuote=null,selectedBooks=["Порабощение"],selectedThemes=[...themeNames],lastQuoteId=null,backgroundIndex=0,crestIndex=0,typeTimer=null;
+  let quoteRecords=[],activeQuote=null,selectedBooks=["Порабощение"],selectedThemes=[...themeNames],lastQuoteId=null,backgroundIndex=0,crestIndex=0,typeTimer=null,quoteImageResizeFrame=0;
  const crestFiles=["Герб Картрада вектор.png","Герб Анспранда.png","Герб Мармагонии вектор.png","Герб Рупида.png","Герб Родда-Киры вектор.png"];
  const crestImages=crestFiles.map(file=>{const img=new Image();img.src="/assets/images/countries/"+encodeURIComponent(file)+"?v=20261125-white-crests";return img;});
  crestImages.forEach(img=>img.addEventListener("load",()=>{if(!imagePanel.hidden&&activeQuote)drawQuoteImage();}));
+ window.addEventListener("resize",()=>{
+  if(imagePanel.hidden||!activeQuote||quoteImageResizeFrame)return;
+  quoteImageResizeFrame=requestAnimationFrame(()=>{
+   quoteImageResizeFrame=0;
+   if(!imagePanel.hidden&&activeQuote)drawQuoteImage();
+  });
+ },{passive:true});
+ if(document.fonts?.addEventListener){
+  document.fonts.addEventListener("loadingdone",()=>{if(!imagePanel.hidden&&activeQuote)drawQuoteImage();});
+ }
+ if(document.fonts?.ready){
+  document.fonts.ready.then(()=>{if(!imagePanel.hidden&&activeQuote)drawQuoteImage();});
+ }
  const imageBackgrounds=[
   {name:"Картрадский",colors:["#142b2c","#3e7e7d","#183536"],light:false,logoAccent:"#8edbd4"},
   {name:"Графитовый",colors:["#17191d","#454b52","#202329"],light:false,logoAccent:"#e5c27a"},
@@ -677,7 +690,53 @@ if(quoteRoot){
   words.forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;});
   if(line)lines.push(line);return lines;
  }
- function drawQuoteImage(){
+ function drawDecorativeQuote(ctx,w,minSide,light){
+   const color=light?"rgba(49,95,101,.20)":"rgba(240,243,239,.20)";
+   const font="700 "+(minSide*1.76)+"px 'PT Sans',Arial,sans-serif";
+   const canvasWidth=imageCanvas.getBoundingClientRect().width||imageCanvas.clientWidth||window.innerWidth||w;
+   const layoutWidth=window.innerWidth||canvasWidth;
+   const visualWidth=window.visualViewport?.width||layoutWidth;
+   const isDesktopQuote=Math.min(canvasWidth,layoutWidth,visualWidth)>=681;
+   const targetBaselineY=-minSide*(isDesktopQuote?.025:.265);
+   const sampleY=minSide*.35;
+   try{
+    const markCanvas=document.createElement("canvas");
+    markCanvas.width=w;markCanvas.height=Math.ceil(minSide*2.5);
+    const markContext=markCanvas.getContext("2d");
+    if(!markContext)throw new Error("Canvas context unavailable");
+    markContext.textAlign="left";
+    markContext.textBaseline="top";
+    markContext.fillStyle=color;
+    markContext.font=font;
+    markContext.fillText("“",-minSide*.04,sampleY);
+    const pixels=markContext.getImageData(0,0,w,markCanvas.height).data;
+    let minX=w,minY=markCanvas.height,maxX=-1,maxY=-1;
+    for(let y=0;y<markCanvas.height;y++){
+     for(let x=0;x<w;x++){
+      if(pixels[(y*w+x)*4+3]===0)continue;
+      if(x<minX)minX=x;
+      if(x>maxX)maxX=x;
+      if(y<minY)minY=y;
+      if(y>maxY)maxY=y;
+     }
+    }
+    if(maxX>=minX&&maxY>=minY){
+     const markWidth=maxX-minX+1,markHeight=maxY-minY+1;
+     const glyphTopOffset=minY-sampleY;
+     const targetGlyphTop=glyphTopOffset+targetBaselineY;
+     ctx.drawImage(markCanvas,minX,minY,markWidth,markHeight,minX,targetGlyphTop,markWidth,markHeight);
+     return;
+    }
+   }catch(error){}
+   ctx.save();
+   ctx.textAlign="left";
+   ctx.textBaseline="top";
+   ctx.fillStyle=color;
+   ctx.font=font;
+   ctx.fillText("“",-minSide*.04,targetBaselineY);
+   ctx.restore();
+  }
+  function drawQuoteImage(){
   if(!activeQuote||!imageContext)return;
   const w=1080,h=1080;
   if(imageCanvas.width!==w||imageCanvas.height!==h){imageCanvas.width=w;imageCanvas.height=h;}
@@ -706,13 +765,7 @@ if(quoteRoot){
   }else if(style==="split"){
    ctx.fillStyle=accent;ctx.fillRect(0,0,w*.36,h);ctx.fillStyle=light?"#172126":"#102022";ctx.textAlign="center";ctx.font="700 "+(minSide*.045)+"px 'PT Sans',Arial,sans-serif";ctx.save();ctx.translate(w*.18,h*.5);ctx.rotate(-Math.PI/2);ctx.fillText("ХРОНИКИ ТРАНКВИЛА",0,0);ctx.restore();
   }
-  ctx.save();
-  ctx.textAlign="left";
-  ctx.textBaseline="top";
-  ctx.fillStyle=light?"rgba(49,95,101,.20)":"rgba(240,243,239,.20)";
-  ctx.font="700 "+(minSide*1.76)+"px 'PT Sans',Arial,sans-serif";
-  ctx.fillText("“",-minSide*.04,window.matchMedia("(min-width:681px)").matches?-minSide*.025:-minSide*.115);
-  ctx.restore();
+  drawDecorativeQuote(ctx,w,minSide,light);
   const quote=String(activeQuote.quote||"").trim();
   const left=style==="editorial"?frameX+minSide*.095:style==="dossier"?frameX+minSide*.22:style==="split"?w*.43:style==="poster"?frameX+minSide*.035:portrait?innerX:frameX+minSide*.075;
   const right=style==="dossier"?w-frameX-minSide*.075:style==="split"?w-frameX-minSide*.065:portrait?w-innerX:w-frameX-minSide*.075;
