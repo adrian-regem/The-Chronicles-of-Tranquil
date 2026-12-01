@@ -697,7 +697,7 @@ if(quoteRoot){
    const screenShortSide=window.screen?Math.min(window.screen.width||layoutWidth,window.screen.height||layoutWidth):layoutWidth;
    const isSmallTouchDevice=Number(navigator.maxTouchPoints||0)>0&&screenShortSide<=680;
    const isMobileQuote=Math.min(canvasWidth,layoutWidth,visualWidth)<=680||isSmallTouchDevice;
-   const y=-minSide*(isMobileQuote ? .265 : .025);
+   const y=-minSide*(isMobileQuote ? .157 : .025);
    ctx.save();
    ctx.textAlign="left";
    ctx.textBaseline="top";
