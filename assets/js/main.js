@@ -691,12 +691,10 @@ if(quoteRoot){
   if(line)lines.push(line);return lines;
  }
  function drawDecorativeQuote(ctx,w,minSide,light){
-   const canvasWidth=imageCanvas.getBoundingClientRect().width||imageCanvas.clientWidth||w;
-   const layoutWidth=document.documentElement.clientWidth||window.innerWidth||canvasWidth;
-   const visualWidth=window.visualViewport?.width||layoutWidth;
+   const layoutWidth=document.documentElement.clientWidth||window.innerWidth||w;
    const screenShortSide=window.screen?Math.min(window.screen.width||layoutWidth,window.screen.height||layoutWidth):layoutWidth;
    const isSmallTouchDevice=Number(navigator.maxTouchPoints||0)>0&&screenShortSide<=680;
-   const isMobileQuote=Math.min(canvasWidth,layoutWidth,visualWidth)<=680||isSmallTouchDevice;
+   const isMobileQuote=layoutWidth<=680||isSmallTouchDevice;
    const y=-minSide*(isMobileQuote ? .157 : .025);
    ctx.save();
    ctx.textAlign="left";
