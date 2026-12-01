@@ -324,6 +324,7 @@ if(guideRoot){
  const guideResults=document.querySelector("#guide-results");
  const guideResultsCount=document.querySelector("#guide-results-count");
  const guideSearchBlock=document.querySelector(".guide-search-block");
+ const guideToolbar=document.querySelector(".guide-toolbar");
  const guideResultsArea=document.querySelector("#guide-results");
  const guideBackToSearch=document.createElement("button");
  guideBackToSearch.type="button";
@@ -333,23 +334,28 @@ if(guideRoot){
  guideBackToSearch.hidden=true;
  document.body.append(guideBackToSearch);
  const updateGuideBackToSearch=()=>{
-  if(!guideSearchBlock||!guideResultsArea)return;
-  const searchTop=guideSearchBlock.getBoundingClientRect().top;
+  if(!guideSearchBlock||!guideToolbar||!guideResultsArea)return;
+  const toolbarBottom=guideToolbar.getBoundingClientRect().bottom;
   const cards=guideResultsArea.querySelector(".guide-card-grid")||guideResultsArea;
   const cardsLeft=cards.getBoundingClientRect().left;
-  const buttonWidth=window.matchMedia("(max-width:680px)").matches?32:44;
-  const left=Math.max(4,cardsLeft-buttonWidth-8);
+  const buttonWidth=window.matchMedia("(max-width:680px)").matches?34:42;
+  const left=Math.max(8,Math.min(window.innerWidth-buttonWidth-8,cardsLeft-buttonWidth-10));
   guideBackToSearch.style.left=left+"px";
-  guideBackToSearch.classList.toggle("is-visible",searchTop<0);
-  guideBackToSearch.hidden=searchTop>=0;
+  const show=toolbarBottom<0;
+  guideBackToSearch.classList.toggle("is-visible",show);
+  guideBackToSearch.hidden=!show;
  };
  guideBackToSearch.addEventListener("click",()=>{
   if(!guideSearchBlock)return;
-  const targetTop=window.scrollY+guideSearchBlock.getBoundingClientRect().top-20;
-  window.scrollTo({top:targetTop,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  const searchLabel=guideSearchBlock.querySelector(".guide-search-label")||guideSearchBlock;
+  const targetTop=window.scrollY+searchLabel.getBoundingClientRect().top-28;
+  window.scrollTo({top:Math.max(0,targetTop),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
  });
  window.addEventListener("scroll",updateGuideBackToSearch,{passive:true});
  window.addEventListener("resize",updateGuideBackToSearch,{passive:true});
+ if(guideResultsArea&&"MutationObserver"in window){
+  new MutationObserver(updateGuideBackToSearch).observe(guideResultsArea,{childList:true,subtree:true});
+ }
  updateGuideBackToSearch();
  const guideStages=[
   {book:"Порабощение",phase:"Повествование",cover:"Обложка Порабощение.png"},
