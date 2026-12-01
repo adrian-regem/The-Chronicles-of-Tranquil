@@ -2742,9 +2742,9 @@ body:not(.page-shell) .intro .section-lead {
 body.lore-page .guide-downloads { margin-top: 26px; }
 
 
-/* Fixed return-to-search control on the encyclopedia page */
+/* Fixed return-to-search control beside the dictionary cards */
 .guide-back-to-search{
- position:fixed;top:18px;left:18px;z-index:1200;
+ position:fixed;top:50%;left:8px;z-index:1200;
  display:flex;align-items:center;justify-content:center;
  width:44px;height:44px;padding:0;
  border:1px solid rgba(101,164,162,.72);border-radius:50%;
@@ -2752,12 +2752,12 @@ body.lore-page .guide-downloads { margin-top: 26px; }
  box-shadow:0 5px 22px rgba(0,0,0,.32);
  font:400 28px/1 "PT Sans",Arial,sans-serif;
  cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;
- transform:translateY(-8px);
+ transform:translateY(-50%);
  transition:opacity .22s ease,visibility .22s ease,transform .22s ease,background .22s ease,border-color .22s ease;
 }
-.guide-back-to-search.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);animation:guide-arrow-float 1.8s ease-in-out infinite}
+.guide-back-to-search.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-50%);animation:guide-arrow-float 1.8s ease-in-out infinite}
 .guide-back-to-search:hover{background:rgba(62,126,126,.34);border-color:#9ac9c7}
 .guide-back-to-search:focus-visible{outline:2px solid var(--teal-bright);outline-offset:4px}
 @keyframes guide-arrow-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
-@media(max-width:680px){.guide-back-to-search{top:12px;left:12px;width:40px;height:40px;font-size:25px}}
+@media(max-width:680px){.guide-back-to-search{width:32px;height:32px;font-size:21px}}
 @media(prefers-reduced-motion:reduce){.guide-back-to-search.is-visible{animation:none}}
