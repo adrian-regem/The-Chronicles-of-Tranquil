@@ -960,6 +960,8 @@ html { scroll-behavior:smooth; }
 .book-metadata dt{color:var(--muted);font-size:11px}
 .book-metadata dd{margin:0;color:var(--text);font-size:12px}
 .book-synopsis{max-width:none;margin:0 0 14px;white-space:normal;line-height:1.75}
+.book-synopsis a{color:var(--teal-bright);font-weight:700;text-decoration:none;transition:color .2s ease}
+.book-synopsis a:hover{color:var(--text);text-decoration:underline}
 .book-excerpt{margin:20px 0;padding:14px 18px;border-left:2px solid var(--teal);background:rgba(62,126,126,.07);color:var(--muted);font-size:13px;line-height:1.8}
 .book-store-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
 .book-store-group{min-width:0}
