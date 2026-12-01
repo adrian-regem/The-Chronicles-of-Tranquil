@@ -2736,3 +2736,7 @@ body:not(.page-shell) .intro .section-lead {
     max-width:none;
   }
 }
+
+
+/* Compact spacing before the guide downloads on the lore landing page */
+body.lore-page .guide-downloads { margin-top: 26px; }
