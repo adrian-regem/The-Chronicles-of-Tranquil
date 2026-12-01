@@ -2721,3 +2721,22 @@ body:not(.page-shell) .intro-actions .intro-action:hover{background:rgba(62,126,
  body:not(.page-shell) .intro-actions{gap:10px}
  body:not(.page-shell) .intro-actions .intro-action{flex:1 1 100%;width:min(100%,320px);min-width:0;max-width:320px}
 }
+
+/* Homepage intro: narrower centered reading column on desktop. */
+body:not(.page-shell) .intro .section-lead {
+  width:60%;
+  max-width:none;
+  margin:0 auto 18px;
+}
+@media(max-width:680px) {
+  body:not(.page-shell) .intro .section-lead {
+    width:100%;
+    max-width:none;
+  }
+}
+
+/* Mobile quote rendering: avoid per-word compositing artifacts while scrolling. */
+.quote-word {
+  opacity:1 !important;
+  animation:none !important;
+}
