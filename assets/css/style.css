@@ -2673,18 +2673,19 @@ body.lore-page .guide-results-count{
 
 
 /* ===== Главная: жанр и сеттинг ===== */
-body:not(.page-shell) .intro .section-lead{max-width:920px;margin:0 auto 18px}
-.world-profile{padding:82px 8vw 88px;background:linear-gradient(145deg,rgba(62,126,126,.11),rgba(12,21,22,.98) 72%);border-block:1px solid rgba(62,126,125,.2);text-align:center}
+body:not(.page-shell) .intro{padding-bottom:54px;text-align:left}\nbody:not(.page-shell) .intro .section-lead{max-width:920px;margin:0 0 18px;text-align:left}\nbody:not(.page-shell) .intro .eyebrow,body:not(.page-shell) .intro h2{text-align:center}\n.intro-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin:34px auto 0}\n.intro-actions .intro-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 26px;border:1px solid rgba(62,126,125,.62);border-radius:3px;background:rgba(62,126,126,.2);color:#b8d8d6;font:700 12px/1.25 "PT Sans",Arial,sans-serif;letter-spacing:.08em;text-align:center;text-transform:uppercase;white-space:normal;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}\n.intro-actions .intro-action:hover{border-color:#8fc4bf;background:rgba(62,126,126,.34);box-shadow:0 0 18px rgba(62,126,126,.16)}\n.intro-actions .intro-action span{flex:0 0 auto;font-size:16px;line-height:1}
+.world-profile{margin-bottom:32px;padding:56px 8vw 60px;background:linear-gradient(145deg,rgba(62,126,126,.11),rgba(12,21,22,.98) 72%);border-block:1px solid rgba(62,126,125,.2);text-align:center}
 .world-profile-inner{max-width:980px;margin:0 auto}
 .world-profile h2{margin:12px 0 22px;color:var(--text);font-size:clamp(38px,5vw,58px)}
 .world-profile-genre{margin:0;color:#e1eeee;font:500 clamp(28px,3.5vw,40px)/1.2 'Yanone Kaffeesatz',sans-serif}
 .world-profile-subgenre{margin:5px 0 28px;color:#8fc4bf;font-size:13px;letter-spacing:.08em}
-.world-profile-description{max-width:850px;margin:0 auto 22px;color:#c3d0d0;font-size:14px;line-height:1.9}
-.world-profile-stats{margin:28px auto;color:#a5d4d1;font-size:12px;line-height:2.2;letter-spacing:.035em}
+.world-profile-description{max-width:850px;margin:0 auto 22px;color:#c3d0d0;font-size:16px;line-height:1.9}
+.world-profile-stats{margin:28px auto;color:#a5d4d1;font-size:14px;line-height:2.1;letter-spacing:.025em}
 .world-profile-stats span{padding:0 5px;color:#648e8b}
 .quote-generator-description{max-width:720px;margin:-16px auto 34px;color:var(--muted);font-size:14px;line-height:1.85}
 @media(max-width:680px){
- .world-profile{padding:64px 7vw 68px}
- .world-profile-stats{font-size:11px;line-height:2}
+ .world-profile{margin-bottom:26px;padding:48px 7vw 52px}
+ .world-profile-stats{font-size:12px;line-height:2}
  .quote-generator-description{font-size:13px;margin-top:-18px}
 }
+\n/* Homepage typography and spacing adjustments */\nbody:not(.page-shell) .brand-name span{color:#8fc4bf}\n@media(max-width:680px){.intro-actions{gap:10px;margin-top:26px}.intro-actions .intro-action{flex:1 1 100%;max-width:320px;min-height:46px;padding:12px 18px}.world-profile-description{font-size:15px}}\n
