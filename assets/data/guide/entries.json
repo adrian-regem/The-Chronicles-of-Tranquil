@@ -2660,7 +2660,7 @@
     {
       "objectId": 1304,
       "recordId": 290,
-      "name": "Анспранд",
+      "name": "Анспранд (город)",
       "version": 1,
       "portrait": "Анспранд.png",
       "description": "Столица анспрандского королевства.",
@@ -3390,7 +3390,7 @@
     {
       "objectId": 1389,
       "recordId": 386,
-      "name": "Рупид",
+      "name": "Рупид (город)",
       "version": 1,
       "portrait": "Рупид.png",
       "description": "Столица рупидского королевства.",
