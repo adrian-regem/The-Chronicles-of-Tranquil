@@ -379,7 +379,7 @@ if(guideRoot){
   {book:"Артефакт",phase:"Финал",cover:"Обложка Артефакт.png"},
   {book:"Золотые крылья",phase:"Повествование",cover:"Обложка Золотые крылья.png"},
   {book:"Золотые крылья",phase:"Финал",cover:"Обложка Золотые крылья.png"},
-  {book:"???",phase:"Повествование",cover:"Обложка Неизвестно.png",disabled:true},
+  {book:"???",phase:"Повествование",cover:"Обложка Неизвестно.png"},
   {book:"???",phase:"Финал",cover:"Обложка Неизвестно.png",disabled:true}
  ];
  const guideCategories=[
@@ -415,7 +415,7 @@ if(guideRoot){
  };
  let guideProgress=1;
  guideSlider.max="8";
- try{const saved=Number(localStorage.getItem("tranquil-guide-progress"));if(Number.isInteger(saved)&&saved>=1&&saved<=6)guideProgress=saved;}catch(e){}
+ try{const saved=Number(localStorage.getItem("tranquil-guide-progress"));if(Number.isInteger(saved)&&saved>=1&&saved<=7)guideProgress=saved;}catch(e){}
  guideSlider.value=String(guideProgress);
  guidePoints.innerHTML=guideStages.map((stage,index)=>{
   const cover=stage.cover?'<img src="/assets/images/books/'+encodeURIComponent(stage.cover)+'" alt="">'+(stage.phase==="Финал"?'<span class="guide-progress-final-check" aria-label="Книга дочитана">✓</span>':""):"";
@@ -550,11 +550,11 @@ if(guideRoot){
  }
  guidePoints.addEventListener("click",event=>{
   const point=event.target.closest(".guide-progress-point");if(!point||point.classList.contains("is-disabled"))return;
-  const stage=Number(point.dataset.stage);if(stage<1||stage>6)return;
+  const stage=Number(point.dataset.stage);if(stage<1||stage>7)return;
   guideSlider.value=String(stage);guideSlider.dispatchEvent(new Event("input",{bubbles:true}));
  });
  guideSlider.addEventListener("input",()=>{
-  guideProgress=Math.min(6,Number(guideSlider.value));guideSlider.value=String(guideProgress);selectedVersions.clear();
+  guideProgress=Math.min(7,Number(guideSlider.value));guideSlider.value=String(guideProgress);selectedVersions.clear();
   try{localStorage.setItem("tranquil-guide-progress",String(guideProgress));}catch(e){}
   renderCards();
  });
