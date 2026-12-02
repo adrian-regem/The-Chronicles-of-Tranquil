@@ -17,7 +17,7 @@ if (menuToggle && mainNav) {
 
 // Unified browser-tab titles: homepage, 404 page, and all other pages.
 (()=>{
- const path=window.location.pathname.replace(/\\/+$/,"")||"/";
+ const path=window.location.pathname.replace(/\/+$/,"")||"/";
  const isHome=path==="/"||path==="/index.html";
  const explicitTitle=document.body.dataset.pageTitle;
  const heading=document.querySelector(".page-heading h1");
