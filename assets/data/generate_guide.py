@@ -39,8 +39,8 @@ def main() -> None:
             raise ValueError(f"Строка {row_number}: ID записи {record_id} уже используется")
         if not isinstance(name, str) or not name.strip():
             raise ValueError(f"Строка {row_number}: не указано имя")
-        if not isinstance(version, int) or version not in range(1, 8):
-            raise ValueError(f"Строка {row_number}: версия должна быть числом от 1 до 7")
+        if not isinstance(version, int) or version not in range(1, 9):
+            raise ValueError(f"Строка {row_number}: версия должна быть числом от 1 до 8")
         if not isinstance(description, str) or not description.strip():
             raise ValueError(f"Строка {row_number}: не указано описание")
         portrait = portrait.strip() if isinstance(portrait, str) and portrait.strip() else None
