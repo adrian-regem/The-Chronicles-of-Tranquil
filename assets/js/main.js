@@ -15,6 +15,19 @@ if (menuToggle && mainNav) {
   });
 }
 
+// Unified browser-tab titles: homepage, 404 page, and all other pages.
+(()=>{
+ const path=window.location.pathname.replace(/\\/+$/,"")||"/";
+ const isHome=path==="/"||path==="/index.html";
+ const explicitTitle=document.body.dataset.pageTitle;
+ const heading=document.querySelector(".page-heading h1");
+ const activeNav=document.querySelector(".main-nav a.active");
+ const pageTitle=isHome?"":explicitTitle==="404"?"404":(heading?.textContent.trim()||activeNav?.textContent.trim()||"");
+ if(isHome)document.title="Транквильский вестник";
+ else if(pageTitle==="404")document.title="404";
+ else if(pageTitle)document.title=pageTitle+" Транквильский вестник";
+})();
+
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
