@@ -2760,3 +2760,29 @@ body.lore-page .guide-downloads { margin-top: 26px; }
 @keyframes guide-arrow-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
 @media(max-width:680px){.guide-back-to-search{width:34px;height:34px;font-size:22px}}
 @media(prefers-reduced-motion:reduce){.guide-back-to-search.is-visible{animation:none}}
+
+
+/* Article catalogue: one full-width row per article, with reading time above the title. */
+body.lore-page .article-list a{
+ padding:46px 18px 24px 10px;
+}
+body.lore-page .article-list a:hover{padding-left:20px}
+body.lore-page .article-list .article-reading-time{
+ position:absolute;top:15px;right:16px;
+ color:var(--muted);font:400 11px/1.4 var(--sans);
+ letter-spacing:.035em;text-align:right;
+}
+body.lore-page .article-list h2{
+ margin:0 0 8px;
+ font-size:clamp(25px,3.5vw,36px);
+}
+body.lore-page .article-list .article-description{
+ max-width:900px;margin:0;
+ color:var(--muted);font:400 13px/1.7 var(--sans);
+}
+@media(max-width:680px){
+ body.lore-page .article-list a{padding:48px 8px 22px}
+ body.lore-page .article-list a:hover{padding-left:14px}
+ body.lore-page .article-list .article-reading-time{top:13px;right:8px;font-size:10px}
+ body.lore-page .article-list h2{font-size:27px}
+}
