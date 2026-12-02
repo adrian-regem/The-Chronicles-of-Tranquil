@@ -123,7 +123,7 @@
     {
       "book": "Книга",
       "stage": "Придумать название книги",
-      "status": "in_progress",
+      "status": "done",
       "weight": 3.0
     },
     {
@@ -219,7 +219,7 @@
     {
       "book": "Путеводитель",
       "stage": "Портрет Мексция Век",
-      "status": "in_progress",
+      "status": "done",
       "weight": 2.78
     },
     {
@@ -249,7 +249,7 @@
     {
       "book": "Путеводитель",
       "stage": "Портрет Проспер Дивус",
-      "status": "in_progress",
+      "status": "done",
       "weight": 2.78
     },
     {
@@ -261,7 +261,7 @@
     {
       "book": "Путеводитель",
       "stage": "Портрет Сорция Век",
-      "status": "in_progress",
+      "status": "done",
       "weight": 2.78
     },
     {
