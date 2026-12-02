@@ -1303,7 +1303,7 @@ html { scroll-behavior:smooth; }
 .guide-control-eyebrow,.guide-progress-heading output,.guide-filter-heading-icon,.guide-tag-option-icon,.guide-empty-mark,.guide-loading-mark{color:var(--guide-accent-light)}
 .guide-progress-heading{display:block;margin-bottom:12px}.guide-progress-heading h2{display:block}
 #guide-progress-current{display:inline;color:var(--guide-accent-light);font:500 .82em "PT Sans",Arial,sans-serif;letter-spacing:0}
-.guide-progress-explanation{max-width:850px;margin:12px 0 22px;color:var(--muted);font-size:13px;line-height:1.7}
+.guide-progress-explanation{max-width:850px;margin:12px 0 22px;color:var(--muted);font-size:13px;line-height:1.7}.guide-progress-explanation p{margin:0 0 10px}.guide-progress-explanation ul{margin:0 0 14px;padding-left:22px;list-style:disc}.guide-progress-explanation li{padding-left:3px}.guide-progress-explanation li::marker{color:#fff}
 .guide-progress-control{position:relative;padding-top:5px}
 .guide-progress-slider{width:calc(100% - 19px);margin:0 9.5px;background:linear-gradient(to right,var(--guide-accent-light) 0 var(--guide-progress),#303a3e var(--guide-progress) 100%)}
 .guide-progress-slider::-webkit-slider-thumb{border-color:#f0dfe3;background:var(--guide-accent);box-shadow:0 0 0 4px rgba(135,56,77,.24)}
@@ -1387,8 +1387,8 @@ html { scroll-behavior:smooth; }
   appearance: none;
   border: 3px solid #f0dfe3;
   border-radius: 50%;
-  background: #87384d;
-  box-shadow: 0 0 0 4px rgba(135,56,77,.28);
+  background: var(--guide-accent);
+  box-shadow: 0 0 0 4px var(--guide-accent-soft);
 }
 .guide-progress-slider::-moz-range-thumb {
   width: 16px;
@@ -1850,7 +1850,7 @@ body.lore-page .guide-version-tab { background:#152119; }
 body.lore-page .guide-card { border-color:rgba(131,201,165,.18); background:linear-gradient(145deg,rgba(39,76,55,.32),rgba(13,20,16,.98)); }
 body.lore-page .guide-card-portrait { background:linear-gradient(145deg,#294634,#131c16); color:#83c9a5; }
 body.lore-page .guide-progress-slider::-webkit-slider-thumb,
-body.lore-page .guide-progress-slider::-moz-range-thumb { background:#397a5c; border-color:#d9eee1; box-shadow:0 0 0 4px rgba(75,151,111,.2); }
+body.lore-page .guide-progress-slider::-moz-range-thumb { background:var(--guide-accent); border-color:#d9eee1; box-shadow:0 0 0 4px var(--guide-accent-soft); }
 body.lore-page .guide-progress-fill { background:#29382e; }
 body.lore-page .guide-progress-fill::before { background:linear-gradient(90deg,#397a5c 0%,#9bd8b5 48%,#397a5c 100%); }
 body.lore-page .guide-progress-point img { border-color:rgba(131,201,165,.45); }
