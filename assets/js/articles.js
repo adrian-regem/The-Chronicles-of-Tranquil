@@ -27,7 +27,7 @@ const heading=line.match(/^(#{1,3})\s+(.+)$/);if(heading){const h=document.creat
 if(/^(\*\s+|-\s+)/.test(line)){const ul=document.createElement("ul");while(i<lines.length&&/^(\*\s+|-\s+)/.test(lines[i].trim())){const li=document.createElement("li");appendInline(li,lines[i++].trim().replace(/^(\*\s+|-\s+)/,""));ul.append(li);}out.append(ul);continue;}
 if(/^\d+[.)]\s+/.test(line)){const ol=document.createElement("ol");while(i<lines.length&&/^\d+[.)]\s+/.test(lines[i].trim())){const li=document.createElement("li");appendInline(li,lines[i++].trim().replace(/^\d+[.)]\s+/,""));ol.append(li);}out.append(ol);continue;}
 if(/^(-{3,}|\*{3,})$/.test(line)){out.append(document.createElement("hr"));i++;continue;}
-const paragraph=[line];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,3}\s+|\[QUOTE\]|\[IMAGE\]|\[GALLERY\]|[-*]\s+|\d+[.)]\s+|-{3,}$|\*{3,}$)/.test(lines[i].trim()))paragraph.push(lines[i++].trim());appendParagraph(out,paragraph);
+const paragraph=[line];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,3}\s+|\[QUOTE\]|\[IMAGE\]|\[GALLERY\]|\[SPOILER\]|[-*]\s+|\d+[.)]\s+|-{3,}$|\*{3,}$)/.test(lines[i].trim()))paragraph.push(lines[i++].trim());appendParagraph(out,paragraph);
 }
 root.replaceChildren(out);}
 function message(t){const d=document.createElement("div");d.className="article-empty-state";d.textContent=t;root.replaceChildren(d);}
