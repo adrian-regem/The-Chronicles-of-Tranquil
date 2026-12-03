@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const root=document.querySelector("#article-content[data-article-id]");if(!root)return;
-const id=root.dataset.articleId,sourceUrl="/assets/data/articles/"+encodeURIComponent(id)+".txt",imgBase="/assets/images/articles/";
+const allowedArticles=new Set(["setting","countries","magic","technology","visuals","writing","merch"]);const id=root.dataset.articleId;if(!allowedArticles.has(id)){root.textContent="Статья не найдена.";return;}const sourceUrl="/assets/data/articles/"+encodeURIComponent(id)+".txt",imgBase="/assets/images/articles/";
 const allowed=new Set(["P","H1","H2","H3","STRONG","B","EM","I","A","UL","OL","LI","BR","HR"]);
 const filename=s=>/^[a-z0-9_-]+\.(png|jpe?g|webp|gif)$/i.test((s||"").trim())?(s||"").trim():"";
 const width=(s,d)=>{const m=(s||"").trim().match(/^(\d{1,3})%$/);return m?Math.max(10,Math.min(100,+m[1]))+"%":d;};
