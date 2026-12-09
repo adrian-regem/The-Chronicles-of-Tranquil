@@ -572,18 +572,99 @@ if(guideRoot){
   guideTagOptions.querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=false);
   allButton.classList.add("is-active");allButton.setAttribute("aria-pressed","true");applyGuideFilters();
  });
+ function positionGuidePortraitArrows(viewer){
+  const image=viewer.querySelector(":scope > img");
+  if(!image)return;
+  const rect=image.getBoundingClientRect();
+  if(!rect.width)return;
+  const width=Math.max(54,window.innerWidth*.05+10);
+  const previous=viewer.querySelector(".guide-image-viewer-arrow.is-previous");
+  const next=viewer.querySelector(".guide-image-viewer-arrow.is-next");
+  previous.style.left=(rect.left-width+10)+"px";
+  previous.style.right="auto";
+  next.style.left=(rect.right-10)+"px";
+  next.style.right="auto";
+ }
+ function showGuidePortrait(viewer,index){
+  const portraits=viewer._guidePortraits||[];
+  const portrait=portraits[index];if(!portrait)return;
+  viewer.dataset.portraitIndex=String(index);
+  const image=viewer.querySelector(":scope > img");
+  image.src="/assets/images/characters/"+encodeURIComponent(portrait.file);
+  image.alt="Портрет: "+portrait.file.replace(/\\.[^.]+$/,"");
+  const position=()=>positionGuidePortraitArrows(viewer);
+  if(image.complete)requestAnimationFrame(position);
+  else image.addEventListener("load",position,{once:true});
+  const previous=viewer.querySelector(".guide-image-viewer-arrow.is-previous");
+  const next=viewer.querySelector(".guide-image-viewer-arrow.is-next");
+  previous.classList.toggle("is-inactive",index===0);
+  const accessible=Number(viewer.dataset.portraitAccessible||0);
+  const total=Number(viewer.dataset.portraitTotal||0);
+  const hasNext=index+1<accessible;
+  const hasLockedNext=!hasNext&&index+1<total;
+  next.classList.toggle("is-inactive",!hasNext&&!hasLockedNext);
+  next.classList.toggle("is-locked",hasLockedNext);
+  next.setAttribute("aria-label",hasLockedNext?"Следующий портрет пока недоступен":"Следующий портрет");
+ }
  guideResults.addEventListener("click",event=>{
   const portraitButton=event.target.closest(".guide-portrait-open");
   if(portraitButton){
    const image=portraitButton.querySelector("img");if(!image||image.hidden)return;
+   const card=portraitButton.closest("[data-object-id]");
+   const group=guideGroups.find(item=>String(item.objectId)===String(card?.dataset.objectId));
+   const portraits=[];
+   (group?.snapshots||[]).forEach(item=>{
+    const file=item.state.portrait;
+    if(file&&!portraits.some(p=>p.file===file))portraits.push({file,version:item.record.version});
+   });
+   const currentFile=image.getAttribute("src").split("/").pop();
+   const decodedCurrent=decodeURIComponent(currentFile);
+   const currentIndex=portraits.findIndex(p=>p.file===decodedCurrent);
+   const activeIndex=currentIndex<0?0:currentIndex;
+   const accessibleCount=portraits.filter(p=>p.version<=guideProgress).length;
    let viewer=document.querySelector(".guide-image-viewer");
    if(!viewer){
-    viewer=document.createElement("div");viewer.className="guide-image-viewer";viewer.innerHTML='<button type="button" class="guide-image-viewer-close" aria-label="Закрыть изображение">×</button><img alt="">';
+    viewer=document.createElement("div");viewer.className="guide-image-viewer";
+    viewer.innerHTML='<button type="button" class="guide-image-viewer-close" aria-label="Закрыть изображение">×</button><button type="button" class="guide-image-viewer-arrow is-previous" aria-label="Предыдущий портрет">&lt;</button><img alt=""><button type="button" class="guide-image-viewer-arrow is-next" aria-label="Следующий портрет">&gt;</button>';
     document.body.append(viewer);
-    viewer.addEventListener("click",e=>{if(e.target===viewer||e.target===viewer.querySelector(":scope > img")||e.target.closest(".guide-image-viewer-close"))viewer.classList.remove("is-open");});
-    document.addEventListener("keydown",e=>{if(e.key==="Escape")viewer.classList.remove("is-open");});
+    viewer.addEventListener("click",e=>{
+     if(e.target===viewer||e.target===viewer.querySelector(":scope > img")||e.target.closest(".guide-image-viewer-close"))viewer.classList.remove("is-open");
+    });
+    viewer.addEventListener("click",e=>{
+     const arrow=e.target.closest(".guide-image-viewer-arrow");if(!arrow)return;
+     e.stopPropagation();
+     const index=Number(viewer.dataset.portraitIndex||0);
+     const total=Number(viewer.dataset.portraitTotal||0);
+     const allowed=Number(viewer.dataset.portraitAccessible||0);
+     if(arrow.classList.contains("is-previous")){
+      if(index<=0)return;
+      showGuidePortrait(viewer,index-1);
+     }else if(index+1<allowed){
+      showGuidePortrait(viewer,index+1);
+     }else if(index+1<total){
+      arrow.classList.remove("is-shaking");
+      void arrow.offsetWidth;
+      arrow.classList.add("is-shaking");
+     }
+    });
+    viewer.addEventListener("animationend",e=>{if(e.target.classList.contains("is-shaking"))e.target.classList.remove("is-shaking");});
+    document.addEventListener("keydown",e=>{
+     if(!viewer.classList.contains("is-open"))return;
+     if(e.key==="Escape")viewer.classList.remove("is-open");
+     else if(e.key==="ArrowLeft")viewer.querySelector(".guide-image-viewer-arrow.is-previous")?.click();
+     else if(e.key==="ArrowRight")viewer.querySelector(".guide-image-viewer-arrow.is-next")?.click();
+    });
    }
-   const large=viewer.querySelector("img");large.src=image.src;large.alt=image.alt;viewer.classList.add("is-open");return;
+   if(!viewer._guideArrowResizeHandler){
+    viewer._guideArrowResizeHandler=()=>positionGuidePortraitArrows(viewer);
+    window.addEventListener("resize",viewer._guideArrowResizeHandler,{passive:true});
+   }
+   viewer._guidePortraits=portraits;
+   viewer.dataset.portraitAccessible=String(accessibleCount);
+   viewer.dataset.portraitTotal=String(portraits.length);
+   viewer.classList.toggle("has-navigation",portraits.length>1);
+   showGuidePortrait(viewer,activeIndex);
+   viewer.classList.add("is-open");requestAnimationFrame(()=>positionGuidePortraitArrows(viewer));return;
   }
   const tab=event.target.closest("[data-guide-version]");if(!tab)return;
   const stage=Number(tab.dataset.guideStage);
