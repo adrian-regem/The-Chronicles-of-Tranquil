@@ -642,6 +642,7 @@ if(guideRoot){
    viewer._guidePortraits=portraits;
    viewer.dataset.portraitAccessible=String(accessibleCount);
    viewer.dataset.portraitTotal=String(portraits.length);
+   viewer.classList.toggle("has-navigation",portraits.length>1);
    showGuidePortrait(viewer,activeIndex);
    viewer.classList.add("is-open");return;
   }
