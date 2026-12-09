@@ -1340,7 +1340,7 @@ html { scroll-behavior:smooth; }
 .guide-image-viewer-arrow.is-locked{color:#ff5265;text-shadow:0 0 8px rgba(255,35,60,.95),0 0 22px rgba(255,20,45,.75);opacity:1}
 .guide-image-viewer-arrow.is-shaking{animation:guide-arrow-denied .42s ease}
 @keyframes guide-arrow-denied{0%,100%{transform:translateY(-50%) translateX(0)}20%,60%{transform:translateY(-50%) translateX(-5px)}40%,80%{transform:translateY(-50%) translateX(5px)}}
-.guide-image-viewer>img{max-width:90vw}}
+
 
 .guide-progress-point:nth-child(1){left:calc(9.5px + (100% - 19px) * 0/7)}
 .guide-progress-point:nth-child(2){left:calc(9.5px + (100% - 19px) * 1/7)}

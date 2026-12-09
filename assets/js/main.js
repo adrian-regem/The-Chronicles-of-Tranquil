@@ -572,6 +572,19 @@ if(guideRoot){
   guideTagOptions.querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=false);
   allButton.classList.add("is-active");allButton.setAttribute("aria-pressed","true");applyGuideFilters();
  });
+ function positionGuidePortraitArrows(viewer){
+  const image=viewer.querySelector(":scope > img");
+  if(!image)return;
+  const rect=image.getBoundingClientRect();
+  if(!rect.width)return;
+  const width=Math.max(54,window.innerWidth*.05+10);
+  const previous=viewer.querySelector(".guide-image-viewer-arrow.is-previous");
+  const next=viewer.querySelector(".guide-image-viewer-arrow.is-next");
+  previous.style.left=(rect.left-width+10)+"px";
+  previous.style.right="auto";
+  next.style.left=(rect.right-10)+"px";
+  next.style.right="auto";
+ }
  function showGuidePortrait(viewer,index){
   const portraits=viewer._guidePortraits||[];
   const portrait=portraits[index];if(!portrait)return;
@@ -579,6 +592,10 @@ if(guideRoot){
   const image=viewer.querySelector(":scope > img");
   image.src="/assets/images/characters/"+encodeURIComponent(portrait.file);
   image.alt="Портрет: "+portrait.file.replace(/\\.[^.]+$/,"");
+  const position=()=>positionGuidePortraitArrows(viewer);
+  if(image.complete)requestAnimationFrame(position);
+  else image.addEventListener("load",position,{once:true});
+  window.addEventListener("resize",position,{passive:true});
   const previous=viewer.querySelector(".guide-image-viewer-arrow.is-previous");
   const next=viewer.querySelector(".guide-image-viewer-arrow.is-next");
   previous.classList.toggle("is-inactive",index===0);
