@@ -595,7 +595,6 @@ if(guideRoot){
   const position=()=>positionGuidePortraitArrows(viewer);
   if(image.complete)requestAnimationFrame(position);
   else image.addEventListener("load",position,{once:true});
-  window.addEventListener("resize",position,{passive:true});
   const previous=viewer.querySelector(".guide-image-viewer-arrow.is-previous");
   const next=viewer.querySelector(".guide-image-viewer-arrow.is-next");
   previous.classList.toggle("is-inactive",index===0);
@@ -656,12 +655,16 @@ if(guideRoot){
      else if(e.key==="ArrowRight")viewer.querySelector(".guide-image-viewer-arrow.is-next")?.click();
     });
    }
+   if(!viewer._guideArrowResizeHandler){
+    viewer._guideArrowResizeHandler=()=>positionGuidePortraitArrows(viewer);
+    window.addEventListener("resize",viewer._guideArrowResizeHandler,{passive:true});
+   }
    viewer._guidePortraits=portraits;
    viewer.dataset.portraitAccessible=String(accessibleCount);
    viewer.dataset.portraitTotal=String(portraits.length);
    viewer.classList.toggle("has-navigation",portraits.length>1);
    showGuidePortrait(viewer,activeIndex);
-   viewer.classList.add("is-open");return;
+   viewer.classList.add("is-open");requestAnimationFrame(()=>positionGuidePortraitArrows(viewer));return;
   }
   const tab=event.target.closest("[data-guide-version]");if(!tab)return;
   const stage=Number(tab.dataset.guideStage);
